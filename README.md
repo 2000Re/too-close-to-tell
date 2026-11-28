@@ -204,3 +204,5 @@ GitHub の定期実行は数時間遅れることがあるので、通常動画�
 題名と説明の翻訳(日本語・スペイン語・フランス語・ドイツ語・ポルトガル語)は locales.py(2026-11-28 から。ほかの3チャンネルと同じ仕組み。AI は使わない)。
 
 サイトの作品の写真(Met の画像配信)は、週1回 site_images.py(.github/workflows/site-images.yml)が開けるかを確かめ、美術館が画像を差し替えて開けなくなったものは URL を取り直す。開けない間は「Photo not available」と出る(site_gen.on_error)。
+
+冒頭の帯の比較(2026-11-28〜): 番号を4で割った余りが1・2の回は、上の暗い帯に問いと3択を最初から出す(video.render の header)。投稿記録の variant が header / plain。stats.md の variant で比べる。投稿記録に format(kitchen / object)も残すようにした。
