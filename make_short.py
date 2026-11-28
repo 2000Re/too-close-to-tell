@@ -184,6 +184,9 @@ def main():
     ap.add_argument("--history", default="upload_history.json")
     ap.add_argument("--out", default="out")
     ap.add_argument("--tts", default="google", choices=["google", "dummy"])
+    ap.add_argument("--opening", choices=["auto", "header", "plain"], default="auto",
+                    help="冒頭の見せ方。header: 上の暗い帯に問いと3択を最初から出す / plain: 今まで通り。"
+                         "auto: 番号を4で割った余りが1・2の回は header")
     ap.add_argument("--category", choices=list(K.CATEGORIES))
     ap.add_argument("--object", type=int, help="作品の ID を指定する(--category も必要)")
     args = ap.parse_args()
@@ -251,6 +254,8 @@ def main():
                                    "Tap the link to play the full challenge!"}
     a, b, c3 = [x[:1].lower() + x[1:] if x.lower().startswith(("a ", "an ")) else x for x in text["choices"]]
     text["say_choices"] = f"{text['choices'][0]}, {b}, or {c3}?"
+    # 冒頭の帯(video.render の header)を4本に2本。番号を4で割った余りが1・2の回(Painted When?・Guess From Space と同じ)
+    text["header"] = args.opening == "header" or (args.opening == "auto" and number % 4 in (1, 2))
     seconds = video.render(img, s, text, M.make_tts(args.tts), out)
     if cat in K.KITCHEN:
         style_i = number // K.KITCHEN_EVERY % len(KITCHEN_TITLES)
@@ -270,6 +275,7 @@ def main():
         "title_style": title_style,
         "ending": "short_quiet",
         "teaser": teaser[0] if teaser else None,     # 予告編の回なら通常動画の番号(teaser_plan が二度出さないため)
+        "variant": "header" if text["header"] else "plain",
         "format": "kitchen" if cat in K.KITCHEN else "object",   # 昔の台所・家事の道具の回と、ふつうの回を比べる       # 説明を読み上げない短い版(2026-11-21〜。stats.md で比べる)
         "description": description(o, text),
         "localizations": locales.build(title_style, number, o, description(o, text), kitchen=cat in K.KITCHEN),

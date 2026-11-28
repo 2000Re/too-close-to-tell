@@ -32,6 +32,7 @@ def make_canvas(img):
     return canvas, pad_x, pad_y
 
 
+HEADER_H = 270      # 冒頭の帯の版の、上の帯の高さ
 READ_SEC = 2.4      # 答えのあと、画面の作品名・説明・年数を読める時間(読み上げはしないので)
 
 # 毎回ちがう言い回し(繰り返しの多い動画に見えないように)。番号で回すので、同じ番号なら作り直しても同じ
@@ -121,6 +122,23 @@ def render(img, spot, text, tts, out):
         sd.line([0, y, W, y], fill=(6, 8, 14, int(225 * ((y - (H - 520)) / 520) ** 1.2)))
 
     kicker = M.text_layer(["WHAT IS IT?"], M.font(M.SANS_BOLD, 88), M.WHITE, shadow=230)
+    # 冒頭の帯の版(2026-11-28〜): 上に暗い帯を置き、問いと3択を最初のコマから帯の中に出す(Wait, That Big? の冒頭に
+    # 合わせた。「視聴を継続」が 13〜31% と低かったため)。下の選択肢が読み上げで出始めたら、帯の中の3択は消える
+    header = bool(text.get("header"))
+    band = mini_row = None
+    if header:
+        band = Image.new("RGBA", (W, HEADER_H + 40), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(band)
+        bd.rectangle([0, 0, W, HEADER_H], fill=(8, 10, 16, 238))
+        for k in range(40):
+            bd.line([0, HEADER_H + k, W, HEADER_H + k], fill=(8, 10, 16, int(238 * (1 - k / 40) ** 2)))
+        minis = [M.pill(c, (220, 220, 230), w=300, hgt=64, size=30) for c in text["choices"]]
+        gap = 6
+        mini_row = Image.new("RGBA", (sum(m.width for m in minis) + gap * 2, minis[0].height), (0, 0, 0, 0))
+        x = 0
+        for m in minis:
+            mini_row.alpha_composite(m, (x, 0))
+            x += m.width + gap
     sub = M.text_layer(["An old everyday tool. Guess!" if text.get("kitchen") else "Guess before it zooms out!"], M.font(M.SANS_BOLD, 40), M.GOLD + (255,), shadow=220)
     pills = [M.pill(c, (220, 220, 230), w=320, size=34) for c in text["choices"]]
     right = M.pill(text["choices"][text["correct"]], (220, 220, 230), w=320, size=34, glow=True)
@@ -138,10 +156,20 @@ def render(img, spot, text, tts, out):
     def frame(t):
         im = view(t)
         im.alpha_composite(shade)
-        im.alpha_composite(kicker, (0, 90))
-        a_sub = 1 - M.ease((t - pull[0]) / 0.3)
-        if a_sub > 0:
-            im.alpha_composite(M.with_alpha(sub, a_sub), (0, 200))
+        if header:
+            im.alpha_composite(band, (0, 0))
+            im.alpha_composite(kicker, (0, 40))
+            a_mini = 1 - M.ease((t - at["c"]) / 0.3)
+            if a_mini > 0:
+                im.alpha_composite(M.with_alpha(mini_row, a_mini), ((W - mini_row.width) // 2, 180))
+            a_sub = (1 - a_mini) * (1 - M.ease((t - pull[0]) / 0.3))     # 3択が消えたあとは、いつもの一言
+            if a_sub > 0:
+                im.alpha_composite(M.with_alpha(sub, a_sub), (0, 180))
+        else:
+            im.alpha_composite(kicker, (0, 90))
+            a_sub = 1 - M.ease((t - pull[0]) / 0.3)
+            if a_sub > 0:
+                im.alpha_composite(M.with_alpha(sub, a_sub), (0, 200))
         if 0 < reveal - t <= THINK:                            # 3・2・1
             n = math.ceil(reveal - t)
             ph = (reveal - t) - (n - 1)
