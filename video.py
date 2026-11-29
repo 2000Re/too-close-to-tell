@@ -51,9 +51,10 @@ LINES = {
 
 # 昔の台所・家事の道具の回(catalog.KITCHEN)の言い回し
 KITCHEN_LINES = {
-    "q": ["This old everyday tool looks strange up close. What is it?",
-          "People used this every day long ago. What is it?",
-          "An old everyday tool, way too close. What is it?"],
+    # 2026-11-29〜 「何に使った？」を当てる(選択肢は使い方。catalog.USES)
+    "q": ["This old everyday tool looks strange up close. What was it used for?",
+          "People used this every day long ago. What was it for?",
+          "An old everyday tool, way too close. What did people use it for?"],
     "outro": ["Would you still use this today? Tell me below, and follow for more!",
               "Did it fool you? Follow for more strange old tools!",
               "Have you ever seen one of these? Comment below!"],
@@ -121,7 +122,8 @@ def render(img, spot, text, tts, out):
     for y in range(H - 520, H):
         sd.line([0, y, W, y], fill=(6, 8, 14, int(225 * ((y - (H - 520)) / 520) ** 1.2)))
 
-    kicker = M.text_layer(["WHAT IS IT?"], M.font(M.SANS_BOLD, 88), M.WHITE, shadow=230)
+    kicker = M.text_layer(["WHAT WAS IT FOR?" if text.get("kitchen") else "WHAT IS IT?"],
+                          M.font(M.SANS_BOLD, 80 if text.get("kitchen") else 88), M.WHITE, shadow=230)
     # 冒頭の帯の版(2026-11-28〜): 上に暗い帯を置き、問いと3択を最初のコマから帯の中に出す(Wait, That Big? の冒頭に
     # 合わせた。「視聴を継続」が 13〜31% と低かったため)。下の選択肢が読み上げで出始めたら、帯の中の3択は消える
     header = bool(text.get("header"))
@@ -139,7 +141,11 @@ def render(img, spot, text, tts, out):
         for m in minis:
             mini_row.alpha_composite(m, (x, 0))
             x += m.width + gap
-    sub = M.text_layer(["An old everyday tool. Guess!" if text.get("kitchen") else "Guess before it zooms out!"], M.font(M.SANS_BOLD, 40), M.GOLD + (255,), shadow=220)
+    # 2026-11-29〜 100年以上前の物は、最初から年数を出す(「古い物の謎」だと一瞬で伝える)
+    sub_text = "What was it used for?" if text.get("kitchen") else "Guess before it zooms out!"
+    if text.get("age_line"):
+        sub_text = f"{text['age_line'][:-1]}. {sub_text}"
+    sub = M.text_layer([sub_text], M.font(M.SANS_BOLD, 40), M.GOLD + (255,), shadow=220)
     pills = [M.pill(c, (220, 220, 230), w=320, size=34) for c in text["choices"]]
     right = M.pill(text["choices"][text["correct"]], (220, 220, 230), w=320, size=34, glow=True)
     f_count = M.font(M.SANS_BOLD, 150)

@@ -248,11 +248,15 @@ def main():
     text["choices"], text["correct"] = K.choices_for(cat, rng)
     text["number"] = number
     text["kitchen"] = cat in K.KITCHEN
+    if text["kitchen"] and cat in K.USES:          # 台所の道具の回は「何に使った？」(選択肢は使い方)
+        text["choices"], text["correct"] = K.uses_for(cat, rng)
+        text["say_answer"] = f"It's {K.CATEGORIES[cat][3]}, for {K.USES[cat][:1].lower() + K.USES[cat][1:]}!"
     if teaser:
         text["teaser"] = {"long": teaser[0], "url": teaser[1], "round": teaser[4], "total": teaser[5],
                           "outro": f"That was object {teaser[4]}. Want {teaser[5] - 1} more? "
                                    "Tap the link to play the full challenge!"}
-    a, b, c3 = [x[:1].lower() + x[1:] if x.lower().startswith(("a ", "an ")) else x for x in text["choices"]]
+    a, b, c3 = [x[:1].lower() + x[1:] if x.lower().startswith(("a ", "an ")) or (text["kitchen"] and cat in K.USES)
+                else x for x in text["choices"]]
     text["say_choices"] = f"{text['choices'][0]}, {b}, or {c3}?"
     # 冒頭の帯(video.render の header)を4本に2本。番号を4で割った余りが1・2の回(Painted When?・Guess From Space と同じ)
     text["header"] = args.opening == "header" or (args.opening == "auto" and number % 4 in (1, 2))
