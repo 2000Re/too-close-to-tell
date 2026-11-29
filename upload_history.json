@@ -461,5 +461,23 @@
     "video_id": "AFNEjzWjgxI",
     "privacy": "public",
     "uploaded_at": "2026-11-29T06:10:50+00:00"
+  },
+  {
+    "number": 32,
+    "key": "met:893677",
+    "category": "nutmeg",
+    "object_id": 893677,
+    "object_title": "Nutmeg grater",
+    "date": "2026-11-30",
+    "title": "[32] A mystery tool from long ago. What was it for? 🔍",
+    "answer": "A nutmeg grater",
+    "title_style": "kitchen_mystery",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "kitchen",
+    "variant": "plain",
+    "video_id": "YQ6mszcem5A",
+    "privacy": "public",
+    "uploaded_at": "2026-11-29T18:10:37+00:00"
   }
 ]
