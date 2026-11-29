@@ -69,6 +69,27 @@ CATEGORIES = {
 # 昔の台所・家事の道具の回。番号が KITCHEN_EVERY の倍数の回は、ここから選ぶ(それ以外の回では選ばない)
 KITCHEN = {"jagging", "nutmeg", "corkscrew", "sugar_tongs", "mortar", "marrow", "trivet", "toaster"}
 KITCHEN_EVERY = 4
+
+# 昔の台所・家事の道具の回は「何に使った？」を当てる(2026-11-29〜。日用品のマクロ映像の競合と差をつける)。
+# どれもその道具の名前どおりの、よく知られた使い方だけ(AI は使わない)
+USES = {
+    "jagging": "Cutting pie crust",
+    "nutmeg": "Grating nutmeg",
+    "corkscrew": "Opening bottles",
+    "sugar_tongs": "Serving sugar lumps",
+    "mortar": "Grinding spices",
+    "marrow": "Eating bone marrow",
+    "trivet": "Holding hot pots",
+    "toaster": "Toasting bread",
+}
+
+
+def uses_for(cat, rng):
+    """(使い方の選択肢3つ, 正解の位置)。外れはほかの台所の道具の使い方から2つ。"""
+    wrong = rng.sample([c for c in USES if c != cat], 2)
+    cats = [cat] + wrong
+    rng.shuffle(cats)
+    return [USES[c] for c in cats], cats.index(cat)
 KITCHEN_TRIES = 3       # 昔の道具の回で、この種類だけ試してだめならふつうのカテゴリにする
 
 # 今の暮らしで見かける身近な物。2026-11-17 の stats.md で、靴(422)は兜・盾・角笛(66〜108)の3倍以上見られていたので、
