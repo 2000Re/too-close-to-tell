@@ -497,5 +497,23 @@
     "video_id": "N6ZeaHkATzY",
     "privacy": "public",
     "uploaded_at": "2026-11-30T06:10:20+00:00"
+  },
+  {
+    "number": 34,
+    "key": "met:8353",
+    "category": "teapot",
+    "object_id": 8353,
+    "object_title": "Teapot",
+    "date": "2026-12-01",
+    "title": "[34] Guess this 200-year-old British mystery object 🔍",
+    "answer": "A teapot",
+    "title_style": "mystery_culture",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "header",
+    "video_id": "iilCK9O2Zh8",
+    "privacy": "public",
+    "uploaded_at": "2026-11-30T18:46:17+00:00"
   }
 ]

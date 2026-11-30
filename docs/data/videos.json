@@ -427,5 +427,18 @@
   "image": "https://images.metmuseum.org/CRDImages/ad/web-large/DP253995.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/7804",
   "category": "spoon"
+ },
+ {
+  "number": 34,
+  "slug": "34-teapot",
+  "video_id": "iilCK9O2Zh8",
+  "uploaded_at": "2026-11-30T18:46:17+00:00",
+  "answer": "A teapot",
+  "title": "Teapot",
+  "info": "A British teapot from the eighteenth century. That's over 220 years old!",
+  "meta": "British (American market), 1700–1800 · Earthenware",
+  "image": "https://images.metmuseum.org/CRDImages/ad/web-large/DP-12448-055.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/8353",
+  "category": "teapot"
  }
 ]
