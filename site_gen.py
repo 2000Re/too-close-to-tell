@@ -105,12 +105,27 @@ def on_error(text):
             f"d.textContent='{text}';this.replaceWith(d)")
 
 
+def made_when(x):
+    """meta('Mlle. Louise, ca. 1890 · bast fiber, ...')から年代だけ('ca. 1890')。作者名や素材は答えの手がかりに
+    なりすぎる(例: 'Gibson Mandolin-Guitar Manufacturing Co.')ので出さない。年代がなければ空。"""
+    head = (x.get("meta") or "").split(" · ")[0]
+    last = head.split(", ")[-1].strip()
+    if not re.search(r"\d", last):
+        return ""
+    if last.lower().startswith(("ca.", "about", "before", "after")):
+        return last                                  # 'ca. 1780'
+    return ("in the " if "century" in last.lower() else "in ") + last.replace("Century", "century")   # 'in the 19th century'・'in 1803'
+
+
+
 def card(x, prefix):
-    """一覧のカード。答えが分からないよう、どアップの1枚と番号だけを出す。"""
+    """一覧のカード。答えが分からないよう、どアップの1枚と番号と年代だけを出す(2026-11-30〜 年代を足した。
+    全部「What is it?」で見分けがつかなかったため)。"""
+    when = made_when(x)
     return f"""<a class="card" href="{prefix}{e(x['slug'])}/">
   <img src="{prefix}{e(x['slug'])}/closeup.jpg" alt="Mystery close-up #{x['number']}" loading="lazy">
   <span class="card-no">#{x['number']}</span>
-  <span class="card-title">What is it?</span>
+  <span class="card-title">{('Made ' + e(when) + '. What is it?') if when else 'What is it?'}</span>
 </a>"""
 
 
