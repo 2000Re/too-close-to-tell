@@ -57,7 +57,7 @@ Wait, That Big? と同じ手順(チャンネルは同じ Google アカウント�
 3. OAuth クライアント(デスクトップアプリ)→ JSON → ローカルで `python get_youtube_refresh_token.py client_secret_xxx.json`。**チャンネルの選択で Too Close to Tell を選ぶ**
 4. Text-to-Speech の API キー(Cloud Text-to-Speech API だけに制限)
 5. Secrets: `YT_CLIENT_ID`、`YT_CLIENT_SECRET`、`YT_REFRESH_TOKEN`、`YT_CHANNEL_ID`、`GOOGLE_TTS_API_KEY`。Variables: `AUTO_POST` = `true`
-6. cron-job.org: `POST https://api.github.com/repos/2000Re/too-close-to-tell/actions/workflows/post.yml/dispatches`、本文 `{"ref":"main","inputs":{"scheduled":"true"}}`、ヘッダー `Authorization: Bearer <token>`・`Accept: application/vnd.github+json`。時刻は毎日 **3:44・15:44**(日本時間)と、取りこぼし用に30分後(cron 式 `44 3,15 * * *`(予備 `14 4,16 * * *`)、タイムゾーン Asia/Tokyo)。4チャンネルの割り振りと経緯は下の「投稿時刻」の表を参照。先の回が成功していれば、予備の回は posted_today.py が止める
+6. cron-job.org: `POST https://api.github.com/repos/2000Re/too-close-to-tell/actions/workflows/post.yml/dispatches`、本文 `{"ref":"main","inputs":{"scheduled":"true"}}`、ヘッダー `Authorization: Bearer <token>`・`Accept: application/vnd.github+json`。時刻は毎日 **3:44・15:44**(日本時間)(cron 式 `44 3,15 * * *`、タイムゾーン Asia/Tokyo。予備の起動はなし)。4チャンネルの割り振りと経緯は下の「投稿時刻」の表を参照。予備の起動はない(2026-11-30〜)
 
 ウェブサイト(Settings → Pages → `main` / `/docs`):
 
@@ -164,18 +164,18 @@ Shorts は最後まで見られると頭からくり返される。くり返し�
 
 ## 投稿時刻(2026-11-30〜)
 
-4チャンネルで1日8本を2時間45分おきに割り振った(各チャンネルの2本は12時間離す。予備は30分後。タイムゾーン Asia/Tokyo):
+4チャンネルで1日8本を2時間45分おきに割り振った(各チャンネルの2本は12時間離す。タイムゾーン Asia/Tokyo。2026-11-30 から予備の起動はなし):
 
 | チャンネル | 投稿 | cron 式 |
 |---|---|---|
-| Painted When? | 0:59・12:59 | `59 0,12 * * *`(予備 `29 1,13 * * *`) |
-| Too Close to Tell | 3:44・15:44 | `44 3,15 * * *`(予備 `14 4,16 * * *`) |
-| Guess From Space | 6:29・18:29 | `29 6,18 * * *`(予備 `59 6,18 * * *`) |
-| Wait, That Big? | 9:14・21:14 | `14 9,21 * * *`(予備 `44 9,21 * * *`) |
+| Painted When? | 0:59・12:59 | `59 0,12 * * *` |
+| Too Close to Tell | 3:44・15:44 | `44 3,15 * * *` |
+| Guess From Space | 6:29・18:29 | `29 6,18 * * *` |
+| Wait, That Big? | 9:14・21:14 | `14 9,21 * * *` |
 
 (2026-11-30 に変更。それまでは Painted When? 0:17・12:17、Too Close to Tell 3:08・15:08、Guess From Space 6:04・18:04、Wait, That Big? 9:23・21:23 の3時間おき。2026-11-24 にはそこから1時間ずつ早めていた)
 
-上に書かれた以前の時刻は経緯として残している。先の回が成功していれば、予備の回は posted_today.py が止める。
+上に書かれた以前の時刻は経緯として残している。予備の起動はない(2026-11-30〜)。cron-job.org からの起動が失敗するとその回は抜ける(daily-check の見張りは最後の投稿から30時間で知らせるので、1回だけ抜けても気づかない)。
 
 ## 通常動画の予告編の Short(2026-11-24〜、`make_short.teaser_plan`)
 
