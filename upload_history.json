@@ -479,5 +479,23 @@
     "video_id": "YQ6mszcem5A",
     "privacy": "public",
     "uploaded_at": "2026-11-29T18:10:37+00:00"
+  },
+  {
+    "number": 33,
+    "key": "met:7804",
+    "category": "spoon",
+    "object_id": 7804,
+    "object_title": "Spoon",
+    "date": "2026-11-30",
+    "title": "[33] Someone made this around 1790. What is it? 🔍",
+    "answer": "A spoon",
+    "title_style": "someone_made",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "header",
+    "video_id": "N6ZeaHkATzY",
+    "privacy": "public",
+    "uploaded_at": "2026-11-30T06:10:20+00:00"
   }
 ]

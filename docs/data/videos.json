@@ -414,5 +414,18 @@
   "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP-33147-001.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/893677",
   "category": "nutmeg"
+ },
+ {
+  "number": 33,
+  "slug": "33-spoon",
+  "video_id": "N6ZeaHkATzY",
+  "uploaded_at": "2026-11-30T06:10:20+00:00",
+  "answer": "A spoon",
+  "title": "Spoon",
+  "info": "An American spoon by Paul Revere Jr., from around 1790. That's over 220 years old!",
+  "meta": "Paul Revere Jr., 1775–1800 · Silver",
+  "image": "https://images.metmuseum.org/CRDImages/ad/web-large/DP253995.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/7804",
+  "category": "spoon"
  }
 ]
