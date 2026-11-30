@@ -57,7 +57,7 @@ Wait, That Big? と同じ手順(チャンネルは同じ Google アカウント�
 3. OAuth クライアント(デスクトップアプリ)→ JSON → ローカルで `python get_youtube_refresh_token.py client_secret_xxx.json`。**チャンネルの選択で Too Close to Tell を選ぶ**
 4. Text-to-Speech の API キー(Cloud Text-to-Speech API だけに制限)
 5. Secrets: `YT_CLIENT_ID`、`YT_CLIENT_SECRET`、`YT_REFRESH_TOKEN`、`YT_CHANNEL_ID`、`GOOGLE_TTS_API_KEY`。Variables: `AUTO_POST` = `true`
-6. cron-job.org: `POST https://api.github.com/repos/2000Re/too-close-to-tell/actions/workflows/post.yml/dispatches`、本文 `{"ref":"main","inputs":{"scheduled":"true"}}`、ヘッダー `Authorization: Bearer <token>`・`Accept: application/vnd.github+json`。時刻は毎日 16:08・19:08 JST、取りこぼし用に30分後の 16:38・19:38(`08,38 16,19 * * *`。2026-11-22 に 16:41・19:41 から変更。先の回が成功していれば、予備の回は posted_today.py が止める)。2026-11-17 に 21:41 から 19:41 に変更(21時台の3本の平均 106回に対し、19時台は 404回だったため)
+6. cron-job.org: `POST https://api.github.com/repos/2000Re/too-close-to-tell/actions/workflows/post.yml/dispatches`、本文 `{"ref":"main","inputs":{"scheduled":"true"}}`、ヘッダー `Authorization: Bearer <token>`・`Accept: application/vnd.github+json`。時刻は毎日 **3:08・15:08**(日本時間)と、取りこぼし用に30分後(cron 式 `08,38 3,15 * * *`、タイムゾーン Asia/Tokyo)。4チャンネルの割り振りと経緯は下の「投稿時刻」の表を参照。先の回が成功していれば、予備の回は posted_today.py が止める
 
 ウェブサイト(Settings → Pages → `main` / `/docs`):
 
@@ -152,7 +152,7 @@ Shorts は最後まで見られると頭からくり返される。くり返し�
 
 ## 通常動画「10 Mystery Objects」(2026-11-23〜、`longform.py`)
 
-横長(1920x1080)、10問・約3分、週1本(毎週木曜 10:13 UTC ごろ。`LONGFORM_AUTO` が `true` のときだけ)。
+横長(1920x1080)、10問・約3分、週1本(前日の水曜 10:13 JST ごろに作り、木曜 8:13 JST に予約公開。`LONGFORM_AUTO` が `true` のときだけ)。
 右に美術館の写真(どアップから少しずつ引く)、左の帯に問題・3択・5秒のカウントダウン。答えで全体まで引いて、
 作品名・作り手と年代・何年前か(どれも美術館のデータから)。最後に10点を並べる。
 
@@ -189,17 +189,14 @@ Wait, That Big? と同じ仕組み。
 
 ## 通常動画の予約投稿(2026-11-24〜、`longform.scheduled_publish`)
 
-2026-11-26 から、作るのを前日の水曜 10:13 UTC(19:13 JST)ごろに早めた(11/25 の Painted When? #2 は、定期実行が8時間半遅れて予約の20分前にやっと上がったため)。公開は今までどおり当日 19:13 JST。
-
-GitHub の定期実行は数時間遅れることがあるので、通常動画は木曜 1:13 UTC(10:13 JST)ごろに作って非公開で上げ、
-木曜 19:13 JST に YouTube が公開する(YouTube Data API の `publishAt`)。
+通常動画は、前日の水曜 1:13 UTC(10:13 JST)ごろに GitHub の定期実行で作って非公開で上げ、木曜 8:13 JST(アメリカ東部の前日の夜 18:13)に YouTube が公開する(YouTube Data API の `publishAt`)。
+GitHub の定期実行は数時間遅れることがあるので、丸1日近く早めに作っている(経緯: 2026-11-24 に予約投稿を始め、11-26 に作るのを前日に早め、11-28 に公開を 19:13 から朝 8:13 に変更)。
 
 - 定期実行が遅れて、公開の時刻の10分前を過ぎていたら、すぐ公開する。日付をまたいで遅れたときも、来週にはせずすぐ公開する
 - 投稿記録(`longform_history.json`)の `publish_at` に公開の時刻が入る。Shorts の説明欄のリンクと予告編の Short は、
   公開の時刻を過ぎてから(公開前の動画を案内しない)
 - 手動実行は今までどおり、選んだ公開設定ですぐ上げる(予約しない)
 
-通常動画の公開は、2026-11-28 から木曜 8:13 JST(アメリカ東部の前日の夜 18:13)。作るのは前日の水曜 1:13 UTC(10:13 JST)ごろ。
 
 題名と説明の翻訳(日本語・スペイン語・フランス語・ドイツ語・ポルトガル語)は locales.py(2026-11-28 から。ほかの3チャンネルと同じ仕組み。AI は使わない)。
 
