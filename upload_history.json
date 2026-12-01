@@ -515,5 +515,23 @@
     "video_id": "iilCK9O2Zh8",
     "privacy": "public",
     "uploaded_at": "2026-11-30T18:46:17+00:00"
+  },
+  {
+    "number": 35,
+    "key": "met:506169",
+    "category": "violin",
+    "object_id": 506169,
+    "object_title": "Violin",
+    "date": "2026-12-01",
+    "title": "[35] Can you guess this 140-year-old object? 🔍",
+    "answer": "A violin",
+    "title_style": "age",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "plain",
+    "video_id": "tAFSes6eFZU",
+    "privacy": "public",
+    "uploaded_at": "2026-12-01T06:46:07+00:00"
   }
 ]
