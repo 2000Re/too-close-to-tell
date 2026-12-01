@@ -453,5 +453,18 @@
   "image": "https://images.metmuseum.org/CRDImages/mi/web-large/DP222973.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/506169",
   "category": "violin"
+ },
+ {
+  "number": 36,
+  "slug": "36-mortar-and-pestle",
+  "video_id": "Qmc1hYtgPTk",
+  "uploaded_at": "2026-12-01T18:45:55+00:00",
+  "answer": "A mortar and pestle",
+  "title": "Mortar and pestle",
+  "info": "A mortar and pestle from Egypt.",
+  "meta": "Egypt, ca. 1550–1300 BCE · Travertine (Egyptian alabaster)",
+  "image": "https://images.metmuseum.org/CRDImages/eg/web-large/LC-10_130_1282ab-EGDP042029.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/554684",
+  "category": "mortar"
  }
 ]
