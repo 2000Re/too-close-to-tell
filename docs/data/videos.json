@@ -466,5 +466,18 @@
   "image": "https://images.metmuseum.org/CRDImages/eg/web-large/LC-10_130_1282ab-EGDP042029.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/554684",
   "category": "mortar"
+ },
+ {
+  "number": 37,
+  "slug": "37-celestial-globe",
+  "video_id": "64dLnr5lmpk",
+  "uploaded_at": "2026-12-02T06:54:29+00:00",
+  "answer": "A globe",
+  "title": "Celestial globe",
+  "info": "A globe by Willem Jansz Blaeu, from the seventeenth century. That's over 320 years old!",
+  "meta": "Willem Jansz Blaeu, after 1621 · Paper, brass, oak and stained, light-colored wood",
+  "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP-12901-001.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/207816",
+  "category": "globe"
  }
 ]

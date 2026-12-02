@@ -551,5 +551,23 @@
     "video_id": "Qmc1hYtgPTk",
     "privacy": "public",
     "uploaded_at": "2026-12-01T18:45:55+00:00"
+  },
+  {
+    "number": 37,
+    "key": "met:207816",
+    "category": "globe",
+    "object_id": 207816,
+    "object_title": "Celestial globe",
+    "date": "2026-12-02",
+    "title": "[37] Can you guess this 300-year-old object? 🔍",
+    "answer": "A globe",
+    "title_style": "age",
+    "ending": "short_quiet",
+    "teaser": 3,
+    "format": "object",
+    "variant": "header",
+    "video_id": "64dLnr5lmpk",
+    "privacy": "public",
+    "uploaded_at": "2026-12-02T06:54:29+00:00"
   }
 ]
