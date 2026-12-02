@@ -569,5 +569,23 @@
     "video_id": "64dLnr5lmpk",
     "privacy": "public",
     "uploaded_at": "2026-12-02T06:54:29+00:00"
+  },
+  {
+    "number": 38,
+    "key": "met:34329",
+    "category": "saddle",
+    "object_id": 34329,
+    "object_title": "Saddle with Stirrups",
+    "date": "2026-12-03",
+    "title": "[38] What is this 400-year-old German object? 🔍",
+    "answer": "A saddle",
+    "title_style": "age_culture",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "header",
+    "video_id": "GksJvoMxwCM",
+    "privacy": "public",
+    "uploaded_at": "2026-12-02T18:48:43+00:00"
   }
 ]

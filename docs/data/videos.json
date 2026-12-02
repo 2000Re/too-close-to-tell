@@ -479,5 +479,18 @@
   "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP-12901-001.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/207816",
   "category": "globe"
+ },
+ {
+  "number": 38,
+  "slug": "38-saddle-with-stirrups",
+  "video_id": "GksJvoMxwCM",
+  "uploaded_at": "2026-12-02T18:48:43+00:00",
+  "answer": "A saddle",
+  "title": "Saddle with Stirrups",
+  "info": "A German saddle from the sixteenth century. That's over 420 years old!",
+  "meta": "German, 16th century · Wood, leather (buckskin), brass, steel",
+  "image": "https://images.metmuseum.org/CRDImages/aa/web-large/LC-29_156_74a_c-003.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/34329",
+  "category": "saddle"
  }
 ]
