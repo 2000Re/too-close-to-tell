@@ -505,5 +505,18 @@
   "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP168609.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/194140",
   "category": "watch"
+ },
+ {
+  "number": 40,
+  "slug": "40-nutmeg-grater",
+  "video_id": "lM19PDoTOAs",
+  "uploaded_at": "2026-12-03T18:46:34+00:00",
+  "answer": "A nutmeg grater",
+  "title": "Nutmeg grater",
+  "info": "A nutmeg grater, from around 1690. That's over 330 years old!",
+  "meta": "ca. 1690 · Cowrie shell, silver",
+  "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP208417.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/205040",
+  "category": "nutmeg"
  }
 ]

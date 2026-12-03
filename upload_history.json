@@ -605,5 +605,23 @@
     "video_id": "4qr9uvZg-RU",
     "privacy": "public",
     "uploaded_at": "2026-12-03T06:46:01+00:00"
+  },
+  {
+    "number": 40,
+    "key": "met:205040",
+    "category": "nutmeg",
+    "object_id": 205040,
+    "object_title": "Nutmeg grater",
+    "date": "2026-12-04",
+    "title": "[40] People used this every day long ago. Can you guess what it is? 🔍",
+    "answer": "A nutmeg grater",
+    "title_style": "kitchen_long_ago",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "kitchen",
+    "variant": "plain",
+    "video_id": "lM19PDoTOAs",
+    "privacy": "public",
+    "uploaded_at": "2026-12-03T18:46:34+00:00"
   }
 ]
