@@ -587,5 +587,23 @@
     "video_id": "GksJvoMxwCM",
     "privacy": "public",
     "uploaded_at": "2026-12-02T18:48:43+00:00"
+  },
+  {
+    "number": 39,
+    "key": "met:194140",
+    "category": "watch",
+    "object_id": 194140,
+    "object_title": "Clock watch",
+    "date": "2026-12-03",
+    "title": "[39] This is over 400 years old. Can you tell what it is? 🔍",
+    "answer": "A pocket watch",
+    "title_style": "over_age",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "plain",
+    "video_id": "4qr9uvZg-RU",
+    "privacy": "public",
+    "uploaded_at": "2026-12-03T06:46:01+00:00"
   }
 ]

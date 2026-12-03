@@ -492,5 +492,18 @@
   "image": "https://images.metmuseum.org/CRDImages/aa/web-large/LC-29_156_74a_c-003.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/34329",
   "category": "saddle"
+ },
+ {
+  "number": 39,
+  "slug": "39-clock-watch",
+  "video_id": "4qr9uvZg-RU",
+  "uploaded_at": "2026-12-03T06:46:01+00:00",
+  "answer": "A pocket watch",
+  "title": "Clock watch",
+  "info": "A pocket watch by Michael Nouwen, or Nouen, from around 1600. That's over 410 years old!",
+  "meta": "Michael Nouwen, or Nouen, ca. 1600–1610",
+  "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP168609.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/194140",
+  "category": "watch"
  }
 ]
