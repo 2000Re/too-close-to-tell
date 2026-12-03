@@ -171,9 +171,12 @@ def next_category(history, rng, number=None, tried=()):
         pool = [c for c in KITCHEN if c not in tried]
         fresh = [c for c in pool if c not in done[-3:]]
         if fresh or pool:
-            # 最近出していない道具を先に。ただし、これまでに出せた道具(写真が向いていた)も候補に残す
-            worked = [c for c in pool if c in done]
-            pick_from = fresh if fresh and rng.random() < 0.5 else (worked or pool)
+            # 最近出していない道具を先に。ただし、これまでに出せた道具(写真が向いていた)も候補に残す。
+            # 前回の台所の回と同じ道具は選ばない(2026-12-03: 出せた道具が2つしかなく、ナツメグおろし器が4回出たため)
+            last = done[-1] if done else None
+            worked = [c for c in pool if c in done and c != last]
+            rest = [c for c in pool if c != last]
+            pick_from = fresh if fresh and rng.random() < 0.5 else (worked or fresh or rest or pool)
             return rng.choice(sorted(pick_from))
     tried_set = set(tried)
     cats = [c for c in CATEGORIES if c not in recent and c not in KITCHEN and c not in tried_set] or \
