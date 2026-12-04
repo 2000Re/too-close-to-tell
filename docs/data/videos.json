@@ -518,5 +518,18 @@
   "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP208417.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/205040",
   "category": "nutmeg"
+ },
+ {
+  "number": 41,
+  "slug": "41-table-or-bracket-clock",
+  "video_id": "CuFn_DiV1uE",
+  "uploaded_at": "2026-12-04T06:46:21+00:00",
+  "answer": "A clock",
+  "title": "Table or bracket clock",
+  "info": "A clock by John Andrews, from 1690. That's over 330 years old!",
+  "meta": "John Andrews, 1690",
+  "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP-13122-032.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/203670",
+  "category": "clock"
  }
 ]

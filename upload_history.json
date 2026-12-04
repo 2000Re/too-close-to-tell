@@ -623,5 +623,23 @@
     "video_id": "lM19PDoTOAs",
     "privacy": "public",
     "uploaded_at": "2026-12-03T18:46:34+00:00"
+  },
+  {
+    "number": 41,
+    "key": "met:203670",
+    "category": "clock",
+    "object_id": 203670,
+    "object_title": "Table or bracket clock",
+    "date": "2026-12-04",
+    "title": "[41] Look closer... this object is over 300 years old 🔍",
+    "answer": "A clock",
+    "title_style": "look_closer",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "header",
+    "video_id": "CuFn_DiV1uE",
+    "privacy": "public",
+    "uploaded_at": "2026-12-04T06:46:21+00:00"
   }
 ]
