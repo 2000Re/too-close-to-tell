@@ -531,5 +531,18 @@
   "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP-13122-032.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/203670",
   "category": "clock"
+ },
+ {
+  "number": 42,
+  "slug": "42-scissors",
+  "video_id": "FppJkQzVyG0",
+  "uploaded_at": "2026-12-04T18:46:58+00:00",
+  "answer": "A pair of scissors",
+  "title": "Scissors",
+  "info": "A pair of scissors by Pedro Diaz, from 1738. That's over 280 years old!",
+  "meta": "Pedro Diaz, 1738 (?) · Steel",
+  "image": "https://images.metmuseum.org/CRDImages/es/web-large/49793.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/188525",
+  "category": "scissors"
  }
 ]

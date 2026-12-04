@@ -641,5 +641,23 @@
     "video_id": "CuFn_DiV1uE",
     "privacy": "public",
     "uploaded_at": "2026-12-04T06:46:21+00:00"
+  },
+  {
+    "number": 42,
+    "key": "met:188525",
+    "category": "scissors",
+    "object_id": 188525,
+    "object_title": "Scissors",
+    "date": "2026-12-05",
+    "title": "[42] Zoom out to reveal: what is this 250-year-old treasure? 🔍",
+    "answer": "A pair of scissors",
+    "title_style": "treasure",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "header",
+    "video_id": "FppJkQzVyG0",
+    "privacy": "public",
+    "uploaded_at": "2026-12-04T18:46:58+00:00"
   }
 ]
