@@ -544,5 +544,18 @@
   "image": "https://images.metmuseum.org/CRDImages/es/web-large/49793.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/188525",
   "category": "scissors"
+ },
+ {
+  "number": 43,
+  "slug": "43-spoon",
+  "video_id": "m-wEDcgx_wU",
+  "uploaded_at": "2026-12-05T06:46:17+00:00",
+  "answer": "A spoon",
+  "title": "Spoon",
+  "info": "An American spoon by Theodore B. Starr, from around 1900. That's over 110 years old!",
+  "meta": "Theodore B. Starr, ca. 1905 · silver",
+  "image": "https://images.metmuseum.org/CRDImages/ad/web-large/DP-13342-013.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/732912",
+  "category": "spoon"
  }
 ]

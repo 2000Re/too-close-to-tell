@@ -659,5 +659,23 @@
     "video_id": "FppJkQzVyG0",
     "privacy": "public",
     "uploaded_at": "2026-12-04T18:46:58+00:00"
+  },
+  {
+    "number": 43,
+    "key": "met:732912",
+    "category": "spoon",
+    "object_id": 732912,
+    "object_title": "Spoon",
+    "date": "2026-12-05",
+    "title": "[43] Look closer... this object is over 110 years old 🔍",
+    "answer": "A spoon",
+    "title_style": "look_closer",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "nochoice",
+    "video_id": "m-wEDcgx_wU",
+    "privacy": "public",
+    "uploaded_at": "2026-12-05T06:46:17+00:00"
   }
 ]
