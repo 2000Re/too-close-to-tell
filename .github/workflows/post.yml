@@ -68,6 +68,9 @@ jobs:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           TCTT_USER_AGENT: "too-close-to-tell/1.0 (+https://github.com/${{ github.repository }})"
         run: python make_short.py --history upload_history.json --tts google --out out
+      - name: Make the Shorts thumbnail
+        run: python shorts_thumb.py out
+        continue-on-error: true
       - uses: actions/upload-artifact@v4
         with:
           name: video
