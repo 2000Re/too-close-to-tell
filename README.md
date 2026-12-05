@@ -229,3 +229,13 @@ GitHub の定期実行は数時間遅れることがあるので、公開の36�
 - 美術館の API には、1つの種類で最大160点まで問い合わせる
 - 投稿記録の `theme` に種類。予告編の Short は出さない(`make_short.TEASER_ENABLED = False` のまま)
 - 試す: `python longform.py --history longform_history.json --tts dummy --out out_long`(`--quiz` で前のクイズ)
+
+## 種類のリクエスト(12/5 の議題9、`type_requests.py`、今はオフ)
+
+WTB の国のリクエストと同じ作り。`scan_requests.py`(毎日 `.github/workflows/requests.yml`)が最近30本のコメントから物の種類
+(catalog.CATEGORIES の名前と複数形。「clocks」「teapots」など)を拾い、`requests_candidates.md` に一覧を作る。その回の種類は数えない。
+コメントを読むには Secret `YT_API_KEY`(YouTube Data API v3 だけに制限した API キー)が要る。なければ何もしない。
+
+出したい種類を `requests.json` に書き足す(例: `[{"id": 1, "category": "clock", "note": "#45 のコメント", "added": "2026-12-20"}]`)。
+`type_requests.ENABLED` が True のとき、台所の回以外で、まだ出していないリクエストの種類を先に出す(`priority: true` を先に)。題名の頭に
+「Viewer request:」。投稿すると `done` と `video_id` が入る。選択肢なしの実験(12/5〜)が終わってから True にする。
