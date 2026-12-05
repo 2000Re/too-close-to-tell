@@ -4,9 +4,8 @@ name: longform
 # GitHub 自身の定期実行(schedule)で、前々日の月曜 7:14 UTC(16:14 JST)ごろに作って非公開で上げ、水曜 4:14 JST に
 # YouTube が公開する(予約投稿。定期実行は9時間以上遅れることもあるので、公開の36時間前に作る。間に合わなければすぐ公開)。
 # 定期実行は、リポジトリ変数 LONGFORM_AUTO が true のときだけ動く(最初は手動で試してから true にする)
+# 2026-12-05: 再生が1本0〜1回だったので、定期実行をやめた(手動では動かせる)
 on:
-  schedule:
-    - cron: "14 7 * * 1"
   workflow_dispatch:
     inputs:
       dry_run:

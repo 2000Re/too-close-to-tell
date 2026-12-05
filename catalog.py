@@ -160,6 +160,12 @@ def is_kitchen_turn(number):
     return number % KITCHEN_EVERY == 0
 
 
+def no_choices_due(number):
+    """選択肢なしの回か(2026-12-05〜、奇数の回)。3択は外れが別の種類の物なので簡単すぎた。
+    選択肢なしで「コメントで当てて」にすると、コメントが増えるか・見られ方が変わるかを、選択肢ありの回と比べる。"""
+    return number % 2 == 1
+
+
 def next_category(history, rng, number=None, tried=()):
     """直近 RECENT 本に出ていないカテゴリから選ぶ。EVERYDAY_SHARE の割合で身近な物(EVERYDAY)から選ぶ。
     番号が KITCHEN_EVERY の倍数の回は、昔の台所・家事の道具(KITCHEN)から選ぶ(最近出したものは後回し)。
