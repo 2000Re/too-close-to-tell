@@ -677,5 +677,23 @@
     "video_id": "m-wEDcgx_wU",
     "privacy": "public",
     "uploaded_at": "2026-12-05T06:46:17+00:00"
+  },
+  {
+    "number": 44,
+    "key": "met:503045",
+    "category": "violin",
+    "object_id": 503045,
+    "object_title": "\"Gould\" Violin",
+    "date": "2026-12-06",
+    "title": "[44] Someone made this in 1693. What is it? 🔍",
+    "answer": "A violin",
+    "title_style": "someone_made",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "choices",
+    "video_id": "bDLdDBVUZVg",
+    "privacy": "public",
+    "uploaded_at": "2026-12-05T18:48:26+00:00"
   }
 ]

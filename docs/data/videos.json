@@ -557,5 +557,18 @@
   "image": "https://images.metmuseum.org/CRDImages/ad/web-large/DP-13342-013.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/732912",
   "category": "spoon"
+ },
+ {
+  "number": 44,
+  "slug": "44-gould-violin",
+  "video_id": "bDLdDBVUZVg",
+  "uploaded_at": "2026-12-05T18:48:26+00:00",
+  "answer": "A violin",
+  "title": "\"Gould\" Violin",
+  "info": "An Italian violin by Antonio Stradivari, from 1693. That's over 330 years old!",
+  "meta": "Antonio Stradivari, 1693 · Maple, spruce, ebony",
+  "image": "https://images.metmuseum.org/CRDImages/mi/web-large/DT669.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/503045",
+  "category": "violin"
  }
 ]
