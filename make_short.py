@@ -209,6 +209,7 @@ def main():
     rng = random.Random(f"{now.date()}:{number}")
 
     found, cat = None, None
+    request_id = None                             # 視聴者のリクエストの回(type_requests.py)
     teaser = teaser_plan(history) if not args.object and not args.category else None
     if teaser:
         # 通常動画の予告編の回(週1本): 通常動画の1点を、いつもの Shorts と同じ形で出し、最後に通常動画へ誘う
@@ -238,7 +239,16 @@ def main():
         found = (o, img, s)
     else:
         tried = []
-        for _ in range(6):
+        import type_requests as TR
+        req = TR.pick() if not args.category and not K.is_kitchen_turn(number) else None
+        if req:                                   # 視聴者のリクエストの種類(作品がなければ、ふつうの回にする)
+            print(f"リクエスト #{req['id']}: {req['category']}")
+            found = find(req["category"], used, rng, print)
+            if found:
+                cat, request_id = req["category"], req["id"]
+            else:
+                tried.append(req["category"])
+        for _ in range(0 if found else 6):
             cat = args.category or K.next_category(history + [{"category": c} for c in tried], rng, number, tried)
             print("カテゴリ:", cat)
             found = find(cat, used, rng, print)
@@ -283,7 +293,8 @@ def main():
         "object_title": text["title"],
         "object_url": o.get("objectURL"),
         "date": now.date().isoformat(),
-        "title": f"[{number}] {title}",
+        "title": f"[{number}] {'Viewer request: ' if request_id is not None and len(title) <= 80 else ''}{title}",
+        **({"request_id": request_id} if request_id is not None else {}),
         "title_style": title_style,
         "ending": "short_quiet",
         "teaser": teaser[0] if teaser else None,     # 予告編の回なら通常動画の番号(teaser_plan が二度出さないため)
