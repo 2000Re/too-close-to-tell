@@ -239,3 +239,8 @@ WTB の国のリクエストと同じ作り。`scan_requests.py`(毎日 `.github
 出したい種類を `requests.json` に書き足す(例: `[{"id": 1, "category": "clock", "note": "#45 のコメント", "added": "2026-12-20"}]`)。
 `type_requests.ENABLED` が True のとき、台所の回以外で、まだ出していないリクエストの種類を先に出す(`priority: true` を先に)。題名の頭に
 「Viewer request:」。投稿すると `done` と `video_id` が入る。選択肢なしの実験(12/5〜)が終わってから True にする。
+
+## 2026-12-05: 「1チャンネル1つずつ」の決まりをやめ、12/5 に作った仕組みをすべてオンにした
+
+ユーザーの依頼。結果は 12/19 の確認で、オンにした日(12/5)の前後で比べる(どれが効いたかは切り分けにくい前提)。
+Shorts のサムネイル(`youtube_upload.SHORTS_THUMBNAIL = True`)もオン。

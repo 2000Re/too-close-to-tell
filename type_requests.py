@@ -16,7 +16,7 @@ from pathlib import Path
 
 import catalog as K
 
-ENABLED = False           # TCTT の「選択肢なし」の実験が終わってから True にする
+ENABLED = True           # TCTT の「選択肢なし」の実験が終わってから True にする
 ROOT = Path(__file__).resolve().parent
 FILE = ROOT / "requests.json"
 IRREGULAR = {"watch": "watches", "glass": "glasses", "knife": "knives", "shoe": "shoes", "scissors": "scissors",
