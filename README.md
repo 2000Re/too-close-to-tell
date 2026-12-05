@@ -218,3 +218,14 @@ GitHub の定期実行は数時間遅れることがあるので、公開の36�
   台所の回(番号が4の倍数)はいつも選択肢あり。投稿記録の `variant` が `nochoice` / `choices`(それまでは header / plain)。
   stats.md の variant で、3日目の再生数・平均視聴割合・コメント数を比べる。両方10本くらいたまるまで、ほかの変更は入れない
 - 試す: `python make_short.py --tts dummy --choices off --out /tmp/x`
+
+### 同じ日の追記: 通常動画を「〇〇の歴史」にして再開(`timeline.py`)
+
+ユーザーの依頼で、通常動画をクイズから「〇〇の歴史」に変えて、定期投稿を再開した(月曜 7:14 UTC に作り、水曜 4:14 JST に公開)。
+1つの種類(ティーポット・時計など、`timeline.THEMES` の順)の作品を、作られた順に6点。約90秒。11/30 のサンプルが好評だった形。
+
+- 作品・年・地域・素材はメトロポリタン美術館のデータだけ(手で書いた説明はない)。写真があり・PD・作品の名前がその種類・年の幅が30年以内・
+  地域がある・カラー写真(白黒は除く)のものから、年代が散らばるように6点。そろわない種類は次の種類にする
+- 美術館の API には、1つの種類で最大160点まで問い合わせる
+- 投稿記録の `theme` に種類。予告編の Short は出さない(`make_short.TEASER_ENABLED = False` のまま)
+- 試す: `python longform.py --history longform_history.json --tts dummy --out out_long`(`--quiz` で前のクイズ)
