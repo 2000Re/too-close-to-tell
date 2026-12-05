@@ -205,3 +205,16 @@ GitHub の定期実行は数時間遅れることがあるので、公開の36�
 冒頭の帯の比較(2026-11-28〜): 番号を4で割った余りが1・2の回は、上の暗い帯に問いと3択を最初から出す(video.render の header)。投稿記録の variant が header / plain。stats.md の variant で比べる。投稿記録に format(kitchen / object)も残すようにした。
 
 差別化(2026-11-29〜): 台所の道具の回は「何に使った？」を当てる(見出し「WHAT WAS IT FOR?」、選択肢は使い方 catalog.USES)。100年以上前の物は、最初から「Over N years old.」を出す。
+
+## 2026-12-05 のまとめで決めたこと
+
+- **冒頭の帯の比較をやめた**: 帯ありの回が帯なしの回より伸びなかった(3日目 154 と 174。Painted When? でははっきり帯なしが強かった)。
+  全部の回を帯なしにする。`--opening header` で作ることはできる
+- **通常動画の定期投稿をやめた**: 3本の再生が 1・0・1 回だった。`longform.yml` の定期実行(schedule)を外した(手動では動かせる)。
+  予告編の Short も出さない(`make_short.TEASER_ENABLED = False`)
+- **次の実験: 選択肢なしの回**(`catalog.no_choices_due`、奇数の回): 3択は外れが別の種類の物(ティーポットにリュート・燭台など)で
+  簡単すぎた。奇数の回は選択肢を出さず「No choices this time. Type your guess in the comments!」と読み上げ、画面に
+  「Comment your guess below!」を出す。答えでは正解だけを真ん中に出す。説明欄も「Choices:」の代わりに当ててもらう一文。
+  台所の回(番号が4の倍数)はいつも選択肢あり。投稿記録の `variant` が `nochoice` / `choices`(それまでは header / plain)。
+  stats.md の variant で、3日目の再生数・平均視聴割合・コメント数を比べる。両方10本くらいたまるまで、ほかの変更は入れない
+- 試す: `python make_short.py --tts dummy --choices off --out /tmp/x`

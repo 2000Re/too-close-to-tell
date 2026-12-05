@@ -95,6 +95,7 @@ def latest_long():
 
 
 TEASER_DAYS = 3         # 通常動画を投稿してからこの日数のうちに、予告編の Short を1本出す
+TEASER_ENABLED = False  # 2026-12-05 に通常動画の定期投稿をやめたので、予告編も出さない
 
 
 def teaser_plan(history, now=None):
@@ -102,6 +103,8 @@ def teaser_plan(history, now=None):
     いちばん新しい通常動画(10 Mystery Objects)を投稿してから TEASER_DAYS 日以内で、まだ予告編を出していなければ、
     その動画の作品から1点(最初の2問と、Shorts に出した作品は避ける)を選ぶ。"""
     from datetime import timezone
+    if not TEASER_ENABLED:
+        return None
     now = now or datetime.now(timezone.utc)
     try:
         hist = json.loads((Path(__file__).resolve().parent / "longform_history.json").read_text() or "[]")
@@ -154,8 +157,8 @@ def description(o, text):
            f"Play all {tz['total']} objects: {tz['url']}", ""] if tz else []),
         lead,
         "",
-        "Choices: " + " / ".join(text["choices"]),
-        "",
+        *(["What do you think it is? Comment your guess before you scroll!", ""] if text.get("no_choices")
+          else ["Choices: " + " / ".join(text["choices"]), ""]),
         "Answer (spoiler!) ↓",
         "",
         "",
@@ -185,8 +188,10 @@ def main():
     ap.add_argument("--out", default="out")
     ap.add_argument("--tts", default="google", choices=["google", "dummy"])
     ap.add_argument("--opening", choices=["auto", "header", "plain"], default="auto",
-                    help="冒頭の見せ方。header: 上の暗い帯に問いと3択を最初から出す / plain: 今まで通り。"
-                         "auto: 番号を4で割った余りが1・2の回は header")
+                    help="冒頭の見せ方。header: 上の暗い帯に問いと3択を最初から出す / plain・auto: 今まで通り"
+                         "(帯の比較は 2026-12-05 にやめた)")
+    ap.add_argument("--choices", choices=["auto", "on", "off"], default="auto",
+                    help="3択を出すか。auto: 奇数の回は出さない(catalog.no_choices_due)")
     ap.add_argument("--category", choices=list(K.CATEGORIES))
     ap.add_argument("--object", type=int, help="作品の ID を指定する(--category も必要)")
     args = ap.parse_args()
@@ -258,8 +263,11 @@ def main():
     a, b, c3 = [x[:1].lower() + x[1:] if x.lower().startswith(("a ", "an ")) or (text["kitchen"] and cat in K.USES)
                 else x for x in text["choices"]]
     text["say_choices"] = f"{text['choices'][0]}, {b}, or {c3}?"
-    # 冒頭の帯(video.render の header)を4本に2本。番号を4で割った余りが1・2の回(Painted When?・Guess From Space と同じ)
-    text["header"] = args.opening == "header" or (args.opening == "auto" and number % 4 in (1, 2))
+    # 冒頭の帯は 2026-12-05 に比べるのをやめた(帯ありの回が伸びなかった)。--opening header で作ることはできる
+    text["header"] = args.opening == "header"
+    # 2026-12-05〜 選択肢なしの回(奇数の回)。3択が簡単すぎたので、選択肢を出さず「コメントで当てて」にして比べる。
+    # 台所の回(番号が4の倍数=偶数)はいつも選択肢あり。投稿記録の variant が nochoice / choices
+    text["no_choices"] = args.choices == "off" or (args.choices == "auto" and K.no_choices_due(number) and not text["kitchen"])
     seconds = video.render(img, s, text, M.make_tts(args.tts), out)
     if cat in K.KITCHEN:
         style_i = number // K.KITCHEN_EVERY % len(KITCHEN_TITLES)
@@ -279,7 +287,7 @@ def main():
         "title_style": title_style,
         "ending": "short_quiet",
         "teaser": teaser[0] if teaser else None,     # 予告編の回なら通常動画の番号(teaser_plan が二度出さないため)
-        "variant": "header" if text["header"] else "plain",
+        "variant": "nochoice" if text["no_choices"] else "choices",   # 選択肢なしの回か(2026-12-05〜。それまでは header / plain)
         "format": "kitchen" if cat in K.KITCHEN else "object",   # 昔の台所・家事の道具の回と、ふつうの回を比べる       # 説明を読み上げない短い版(2026-11-21〜。stats.md で比べる)
         "description": description(o, text),
         "localizations": locales.build(title_style, number, o, description(o, text), kitchen=cat in K.KITCHEN),

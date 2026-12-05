@@ -40,6 +40,10 @@ LINES = {
     "q": ["What is it?", "Can you tell what this is?", "What are we looking at?", "Any idea what this is?",
           "What could this be?"],
     "lock": ["Lock in your answer!", "Make your pick!", "Got a guess?", "Choose one!", "Final answer?"],
+    # 選択肢なしの回(2026-12-05〜)
+    "c_none": ["No choices this time. Type your guess in the comments!", "No hints. Comment your guess!",
+               "Think you know? Drop your guess in the comments!"],
+    "lock_none": ["Got a guess?", "Final answer?", "Lock in your guess!"],
     # 最後の一言: 答えをコメントしたくなる問いと、毎日続くシリーズだと伝える一言(登録につなげる。2026-11-21〜)
     "outro": ["What did you guess? Follow for a new mystery object every day!",
               "Tell me your guess, and follow for tomorrow's object!",
@@ -76,10 +80,11 @@ def render(img, spot, text, tts, out):
     ex, ey = (x0 + x1) / 2 + pad_x, (y0 + y1) / 2 + pad_y + (y1 - y0) * 0.10
     end_w = min(max((x1 - x0) * 1.3, (y1 - y0) * 1.85 * W / H), cw, ch * W / H)
 
+    no_choices = bool(text.get("no_choices"))
     lines = {
         "q": vary(text.get("number", 1), "q", text.get("kitchen")),
-        "c": text["say_choices"],
-        "lock": vary(text.get("number", 1), "lock"),
+        "c": vary(text.get("number", 1), "c_none") if no_choices else text["say_choices"],
+        "lock": vary(text.get("number", 1), "lock_none" if no_choices else "lock"),
         "ans": text["say_answer"],
         # 作品の説明(say_info)は読み上げず、画面に出すだけ(2026-11-21〜。答えのあとに離れる人が多かったので短くした)
         "outro": (text.get("teaser") or {}).get("outro") or vary(text.get("number", 1), "outro", text.get("kitchen")),
@@ -148,6 +153,7 @@ def render(img, spot, text, tts, out):
     sub = M.text_layer([sub_text], M.font(M.SANS_BOLD, 40), M.GOLD + (255,), shadow=220)
     pills = [M.pill(c, (220, 220, 230), w=320, size=34) for c in text["choices"]]
     right = M.pill(text["choices"][text["correct"]], (220, 220, 230), w=320, size=34, glow=True)
+    prompt = M.text_layer(["Comment your guess below!"], M.font(M.SANS_BOLD, 46), (235, 235, 240, 255), shadow=230)
     f_count = M.font(M.SANS_BOLD, 150)
     t_lines, t_font = M.fit_lines(text["title"], M.SANS_BOLD, W - 160, [56, 50, 44, 40], max_lines=2)
     title = M.text_layer(t_lines, t_font, M.GOLD + (255,), shadow=230, spacing=1.1)
@@ -183,7 +189,12 @@ def render(img, spot, text, tts, out):
             ImageDraw.Draw(im).text((W / 2, 1390), str(n), font=f_count, fill=(255, 255, 255, int(255 * a)),
                                     anchor="mm", stroke_width=8, stroke_fill=(10, 12, 18, int(255 * a)))
         rr = M.ease((t - at["ans"]) / 0.3)
-        for k, pl in enumerate(pills):                         # 3択(順に出す)。答えで正解が光り、ほかは暗くなる
+        if no_choices:                                         # 選択肢なしの回: 答えのときに正解だけを真ん中に出す
+            if rr > 0:
+                im.alpha_composite(M.with_alpha(right, rr), ((W - right.width) // 2, 1505))
+            elif 0 < M.ease((t - at["c"]) / 0.3):
+                im.alpha_composite(M.with_alpha(prompt, M.ease((t - at["c"]) / 0.3)), (0, 1515))
+        for k, pl in enumerate([] if no_choices else pills):                         # 3択(順に出す)。答えで正解が光り、ほかは暗くなる
             px = 20 + k * 345
             a_in = M.ease((t - at["c"] - 0.35 * k) / 0.25)
             if k == text["correct"] and rr > 0:
