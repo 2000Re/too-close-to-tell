@@ -68,7 +68,7 @@ CATEGORIES = {
 
 # 昔の台所・家事の道具の回。番号が KITCHEN_EVERY の倍数の回は、ここから選ぶ(それ以外の回では選ばない)
 KITCHEN = {"jagging", "nutmeg", "corkscrew", "sugar_tongs", "mortar", "marrow", "trivet", "toaster"}
-KITCHEN_EVERY = 4
+KITCHEN_EVERY = 8          # 2026-12-05 に4本に1本から8本に1本へ(台所の回の3日目が中央値の 0.61 倍と弱かった)
 
 # 昔の台所・家事の道具の回は「何に使った？」を当てる(2026-11-29〜。日用品のマクロ映像の競合と差をつける)。
 # どれもその道具の名前どおりの、よく知られた使い方だけ(AI は使わない)
@@ -160,6 +160,10 @@ def is_kitchen_turn(number):
     return number % KITCHEN_EVERY == 0
 
 
+# 再生の弱かった種類(2026-12-05、直近30本の3日目が中央値の 0.34〜0.53 倍)。ほかに選べる種類がないときだけ出す
+WEAK = {"teapot", "trumpet", "nutmeg"}
+
+
 def no_choices_due(number):
     """選択肢なしの回か(2026-12-05〜、奇数の回)。3択は外れが別の種類の物なので簡単すぎた。
     選択肢なしで「コメントで当てて」にすると、コメントが増えるか・見られ方が変わるかを、選択肢ありの回と比べる。"""
@@ -174,7 +178,7 @@ def next_category(history, rng, number=None, tried=()):
     recent = [h.get("category") for h in history[-RECENT:]]
     if number and is_kitchen_turn(number) and sum(1 for c in tried if c in KITCHEN) < KITCHEN_TRIES:
         done = [h.get("category") for h in history if h.get("category") in KITCHEN]
-        pool = [c for c in KITCHEN if c not in tried]
+        pool = [c for c in KITCHEN if c not in tried and c not in WEAK] or [c for c in KITCHEN if c not in tried]
         fresh = [c for c in pool if c not in done[-3:]]
         if fresh or pool:
             # 最近出していない道具を先に。ただし、これまでに出せた道具(写真が向いていた)も候補に残す。
@@ -185,7 +189,7 @@ def next_category(history, rng, number=None, tried=()):
             pick_from = fresh if fresh and rng.random() < 0.5 else (worked or fresh or rest or pool)
             return rng.choice(sorted(pick_from))
     tried_set = set(tried)
-    cats = [c for c in CATEGORIES if c not in recent and c not in KITCHEN and c not in tried_set] or \
+    cats = [c for c in CATEGORIES if c not in recent and c not in KITCHEN and c not in tried_set and c not in WEAK] or \
         [c for c in CATEGORIES if c not in KITCHEN and c not in tried_set]
     every = [c for c in cats if c in EVERYDAY]
     other = [c for c in cats if c not in EVERYDAY]
