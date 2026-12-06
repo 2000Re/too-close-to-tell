@@ -695,5 +695,23 @@
     "video_id": "bDLdDBVUZVg",
     "privacy": "public",
     "uploaded_at": "2026-12-05T18:48:26+00:00"
+  },
+  {
+    "number": 45,
+    "key": "met:192841",
+    "category": "teacup",
+    "object_id": 192841,
+    "object_title": "Cup and saucer",
+    "date": "2026-12-06",
+    "title": "[45] Can you guess this 200-year-old object? 🔍",
+    "answer": "A teacup",
+    "title_style": "age",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "nochoice",
+    "video_id": "heZeqNWZ84A",
+    "privacy": "public",
+    "uploaded_at": "2026-12-06T00:46:28+00:00"
   }
 ]
