@@ -713,5 +713,23 @@
     "video_id": "heZeqNWZ84A",
     "privacy": "public",
     "uploaded_at": "2026-12-06T00:46:28+00:00"
+  },
+  {
+    "number": 46,
+    "key": "met:503429",
+    "category": "guitar",
+    "object_id": 503429,
+    "object_title": "Guitar",
+    "date": "2026-12-07",
+    "title": "[46] Guess this 170-year-old French mystery object 🔍",
+    "answer": "A guitar",
+    "title_style": "mystery_culture",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "choices",
+    "video_id": "g8Z1XSNBNrI",
+    "privacy": "public",
+    "uploaded_at": "2026-12-06T18:45:55+00:00"
   }
 ]

@@ -583,5 +583,18 @@
   "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP-39183-001.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/192841",
   "category": "teacup"
+ },
+ {
+  "number": 46,
+  "slug": "46-guitar",
+  "video_id": "g8Z1XSNBNrI",
+  "uploaded_at": "2026-12-06T18:45:55+00:00",
+  "answer": "A guitar",
+  "title": "Guitar",
+  "info": "A French guitar by Pierre-René Lacôte, from the nineteenth century. That's over 170 years old!",
+  "meta": "Pierre-René Lacôte, ca. 1835 · Spruce, rosewood, ebony",
+  "image": "https://images.metmuseum.org/CRDImages/mi/web-large/DP-13191-001.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/503429",
+  "category": "guitar"
  }
 ]
