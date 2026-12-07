@@ -22,7 +22,8 @@ import met
 
 N_ITEMS = 6
 SEG = 11.0                       # 1点の長さ(YouTube のチャプターは10秒以上)
-SEARCH_MAX = 160                 # 1つの種類で、詳しく見る作品の数の上限(美術館の API に負荷をかけない)
+SEARCH_MAX = 160
+MAX_ERRORS = 5                   # 続けてこの回数取れなければ、その種類はあきらめる                 # 1つの種類で、詳しく見る作品の数の上限(美術館の API に負荷をかけない)
 # 種類 → 題名に使う複数形(catalog.CATEGORIES の中で、時代の幅がある身近な物)
 THEMES = {
     "teapot": "Teapots", "clock": "Clocks", "spoon": "Spoons", "violin": "Violins", "helmet": "Helmets",
@@ -58,8 +59,20 @@ def find_items(cat, log=print):
     for q in K.CATEGORIES[cat][0]:
         ids += [i for i in met.search(q) if i not in ids]
     found = []
+    errors = 0
     for oid in ids[:SEARCH_MAX]:
-        o = met.obj(oid)
+        # Met は一時的に 403 などを返し続けることがある(2026-12-07 の定期実行が止まった)。1点取れなくても次の作品へ。
+        # 続けて MAX_ERRORS 回失敗したら、この種類はあきらめて次の種類にする
+        try:
+            o = met.obj(oid)
+            errors = 0
+        except Exception as e:  # noqa: BLE001
+            errors += 1
+            log(f"  {oid}: 取れません({e})")
+            if errors >= MAX_ERRORS:
+                log(f"  {cat}: 続けて {errors} 回失敗したので、次の種類にします")
+                return []
+            continue
         if not o or not o.get("isPublicDomain") or not o.get("primaryImage"):
             continue
         if not any(n in (o.get("objectName") or "").lower() for n in names):
@@ -107,7 +120,11 @@ def build(args, L):
     rng = random.Random(f"timeline:{number}:{args.seed or ''}")
     items, cat = [], None
     for c in order[:6]:                 # 作品が足りない種類は次へ
-        items = find_items(c)
+        try:
+            items = find_items(c)
+        except Exception as e:  # noqa: BLE001   検索そのものが失敗したときも次の種類へ
+            print(f"  {c}: 検索できません({e})")
+            items = []
         if items:
             cat = c
             break
