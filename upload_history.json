@@ -731,5 +731,23 @@
     "video_id": "g8Z1XSNBNrI",
     "privacy": "public",
     "uploaded_at": "2026-12-06T18:45:55+00:00"
+  },
+  {
+    "number": 47,
+    "key": "met:209657",
+    "category": "fan",
+    "object_id": 209657,
+    "object_title": "Folding Fan with Scene of Figures in a Courtyard Garden",
+    "date": "2026-12-07",
+    "title": "[47] Made in the 19th century. Can you guess what it is? 🔍",
+    "answer": "A folding fan",
+    "title_style": "made_when",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "nochoice",
+    "video_id": "0rK9SrcjbSE",
+    "privacy": "public",
+    "uploaded_at": "2026-12-07T00:46:17+00:00"
   }
 ]
