@@ -5,7 +5,7 @@
 
 作品・年・地域・素材はメトロポリタン美術館のデータ(Open Access、CC0)だけから。手で書いた説明はない。
 使う作品: パブリックドメイン・写真あり・作品の名前(objectName)がその種類・作られた年の幅が30年以内・地域(culture か国名)がある・
-カラー写真(白黒の写真は除く)・catalog.BANNED の語を含まない。年代が散らばるように6点選ぶ(最初と最後を含めて等間隔)。
+カラー写真を優先(6点そろわないときだけ白黒の写真で埋める。2026-12-07〜)・catalog.BANNED の語を含まない。年代が散らばるように6点選ぶ(最初と最後を含めて等間隔)。
 """
 import json
 import random
@@ -88,9 +88,10 @@ def find_items(cat, log=print):
     # 同じ年代ばかりにならないよう、等間隔に候補を選び、白黒の写真なら隣の作品に替える
     if len(found) < N_ITEMS:
         return []
-    picked, used = [], set()
+    picked, used, gray = [], set(), []
     for i in range(N_ITEMS):
         j0 = round(i * (len(found) - 1) / (N_ITEMS - 1))
+        got = False
         for j in sorted(range(len(found)), key=lambda j: abs(j - j0))[:6]:
             o = found[j]
             if o["objectID"] in used:
@@ -102,7 +103,20 @@ def find_items(cat, log=print):
             if colorful(img):
                 picked.append((o, img))
                 used.add(o["objectID"])
+                got = True
                 break
+            if not any(g[0]["objectID"] == o["objectID"] for g in gray):
+                gray.append((o, img))
+        if not got:
+            log(f"  {cat}: {i + 1} 点目のカラー写真が見つからない")
+    # 2026-12-07〜 カラー写真が6点そろわないときだけ、白黒の写真で埋める(ユーザーの判断。見つかった順)
+    for o, img in gray:
+        if len(picked) >= N_ITEMS:
+            break
+        if o["objectID"] not in used:
+            picked.append((o, img))
+            used.add(o["objectID"])
+            log(f"  {cat}: 白黒の写真で埋めます({o['objectID']}、{year_mid(o)})")
     picked.sort(key=lambda p: year_mid(p[0]))
     log(f"  {cat}: 候補 {len(found)} 点 → {[(year_mid(o), origin(o)) for o, _ in picked]}")
     return picked if len(picked) == N_ITEMS else []
