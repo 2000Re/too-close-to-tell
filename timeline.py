@@ -23,6 +23,10 @@ import met
 N_ITEMS = 6
 SEG = 11.0                       # 1点の長さ(YouTube のチャプターは10秒以上)
 SEARCH_MAX = 160
+# 検索する Met の部門: 全体(アメリカ部門の物が上位に多い)・ヨーロッパの彫刻と工芸(12)・アジア美術(6)・イスラム美術(14)
+DEPARTMENTS = [None, 12, 6, 14]
+MAX_SAME = 2                     # 同じ地域(region)の作品は6点のうちこれまで
+NEAR = 12                        # 年代の位置から、前後これだけの候補を見る
 MAX_ERRORS = 5                   # 続けてこの回数取れなければ、その種類はあきらめる                 # 1つの種類で、詳しく見る作品の数の上限(美術館の API に負荷をかけない)
 # 種類 → 題名に使う複数形(catalog.CATEGORIES の中で、時代の幅がある身近な物)
 THEMES = {
@@ -44,6 +48,11 @@ def colorful(img):
     return float(hsv[..., 1].mean()) / 255 >= 0.08
 
 
+def region(o):
+    """地域のまとめ方: 「British (American market)」→ British、「American」→ American。"""
+    return origin(o).split("(")[0].split(",")[0].strip().lower()
+
+
 def year_mid(o):
     return (o["objectBeginDate"] + o["objectEndDate"]) / 2
 
@@ -55,9 +64,19 @@ def year_say(o):
 
 def find_items(cat, log=print):
     names = [n.lower() for n in K.CATEGORIES[cat][1]]
+    # 2026-12-07〜 部門ごとに検索して交互に並べる(全体の検索の上位はアメリカ部門の物ばかりだったため)
+    lists = []
+    for dep in DEPARTMENTS:
+        for q in K.CATEGORIES[cat][0]:
+            try:
+                lists.append(met.search(q, dep))
+            except Exception as e:  # noqa: BLE001
+                log(f"  {cat}: 検索できません(部門 {dep}、{e})")
     ids = []
-    for q in K.CATEGORIES[cat][0]:
-        ids += [i for i in met.search(q) if i not in ids]
+    for k in range(max(map(len, lists), default=0)):
+        for lst in lists:
+            if k < len(lst) and lst[k] not in ids:
+                ids.append(lst[k])
     found = []
     errors = 0
     for oid in ids[:SEARCH_MAX]:
@@ -89,26 +108,42 @@ def find_items(cat, log=print):
     if len(found) < N_ITEMS:
         return []
     picked, used, gray = [], set(), []
-    for i in range(N_ITEMS):
-        j0 = round(i * (len(found) - 1) / (N_ITEMS - 1))
-        got = False
-        for j in sorted(range(len(found)), key=lambda j: abs(j - j0))[:6]:
-            o = found[j]
-            if o["objectID"] in used:
-                continue
+    count = {}
+    imgs = {}
+
+    def image_of(o):
+        if o["objectID"] not in imgs:
             try:
-                img = met.image(o)
+                imgs[o["objectID"]] = met.image(o)
             except Exception:  # noqa: BLE001
+                imgs[o["objectID"]] = None
+        return imgs[o["objectID"]]
+
+    def pick_slot(j0, cap):
+        """年代の位置 j0 に近い作品から、カラー写真で、同じ地域が cap 点未満のものを1点。"""
+        for j in sorted(range(len(found)), key=lambda j: abs(j - j0))[:NEAR]:
+            o = found[j]
+            if o["objectID"] in used or (cap and count.get(region(o), 0) >= cap):
+                continue
+            img = image_of(o)
+            if img is None:
                 continue
             if colorful(img):
                 picked.append((o, img))
                 used.add(o["objectID"])
-                got = True
-                break
+                count[region(o)] = count.get(region(o), 0) + 1
+                return True
             if not any(g[0]["objectID"] == o["objectID"] for g in gray):
                 gray.append((o, img))
-        if not got:
-            log(f"  {cat}: {i + 1} 点目のカラー写真が見つからない")
+        return False
+
+    # 2026-12-07〜 同じ地域は MAX_SAME 点まで(メトロポリタン美術館はアメリカの物が多く、American ばかりになっていた)。
+    # どうしても足りない年代だけ、地域の上限なしで選び直す
+    slots = [round(i * (len(found) - 1) / (N_ITEMS - 1)) for i in range(N_ITEMS)]
+    missing = [j0 for j0 in slots if not pick_slot(j0, MAX_SAME)]
+    for j0 in missing:
+        if not pick_slot(j0, None):
+            log(f"  {cat}: 年代 {year_mid(found[j0])} ごろのカラー写真が見つからない")
     # 2026-12-07〜 カラー写真が6点そろわないときだけ、白黒の写真で埋める(ユーザーの判断。見つかった順)
     for o, img in gray:
         if len(picked) >= N_ITEMS:
