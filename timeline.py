@@ -23,6 +23,8 @@ import met
 N_ITEMS = 6
 SEG = 11.0                       # 1点の長さ(YouTube のチャプターは10秒以上)
 SEARCH_MAX = 160
+# 検索する Met の部門: 全体(アメリカ部門の物が上位に多い)・ヨーロッパの彫刻と工芸(12)・アジア美術(6)・イスラム美術(14)
+DEPARTMENTS = [None, 12, 6, 14]
 MAX_SAME = 2                     # 同じ地域(region)の作品は6点のうちこれまで
 NEAR = 12                        # 年代の位置から、前後これだけの候補を見る
 MAX_ERRORS = 5                   # 続けてこの回数取れなければ、その種類はあきらめる                 # 1つの種類で、詳しく見る作品の数の上限(美術館の API に負荷をかけない)
@@ -62,9 +64,19 @@ def year_say(o):
 
 def find_items(cat, log=print):
     names = [n.lower() for n in K.CATEGORIES[cat][1]]
+    # 2026-12-07〜 部門ごとに検索して交互に並べる(全体の検索の上位はアメリカ部門の物ばかりだったため)
+    lists = []
+    for dep in DEPARTMENTS:
+        for q in K.CATEGORIES[cat][0]:
+            try:
+                lists.append(met.search(q, dep))
+            except Exception as e:  # noqa: BLE001
+                log(f"  {cat}: 検索できません(部門 {dep}、{e})")
     ids = []
-    for q in K.CATEGORIES[cat][0]:
-        ids += [i for i in met.search(q) if i not in ids]
+    for k in range(max(map(len, lists), default=0)):
+        for lst in lists:
+            if k < len(lst) and lst[k] not in ids:
+                ids.append(lst[k])
     found = []
     errors = 0
     for oid in ids[:SEARCH_MAX]:

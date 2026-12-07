@@ -41,9 +41,12 @@ def get(url, tries=4):
             raise
 
 
-def search(q):
-    """写真があり、パブリックドメインの作品の ID の一覧。"""
-    params = urllib.parse.urlencode({"q": q, "hasImages": "true", "isPublicDomain": "true"})
+def search(q, department=None):
+    """写真があり、パブリックドメインの作品の ID の一覧。department: Met の部門の ID(departmentId)で絞る。"""
+    p = {"q": q, "hasImages": "true", "isPublicDomain": "true"}
+    if department:
+        p["departmentId"] = department
+    params = urllib.parse.urlencode(p)
     data = json.loads(get(f"{BASE}/v1.1/search?{params}"))
     items = data if isinstance(data, list) else next(
         (data[k] for k in ("objectIDs", "objectIds", "results", "data", "items", "objects")
