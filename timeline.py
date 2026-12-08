@@ -119,9 +119,9 @@ def find_items(cat, log=print):
                 imgs[o["objectID"]] = None
         return imgs[o["objectID"]]
 
-    def pick_slot(j0, cap):
-        """年代の位置 j0 に近い作品から、カラー写真で、同じ地域が cap 点未満のものを1点。"""
-        for j in sorted(range(len(found)), key=lambda j: abs(j - j0))[:NEAR]:
+    def pick_slot(j0, cap, near=NEAR):
+        """年代の位置 j0 に近い作品(near 点まで。None なら全部)から、カラー写真で、同じ地域が cap 点未満のものを1点。"""
+        for j in sorted(range(len(found)), key=lambda j: abs(j - j0))[:near]:
             o = found[j]
             if o["objectID"] in used or (cap and count.get(region(o), 0) >= cap):
                 continue
@@ -141,6 +141,9 @@ def find_items(cat, log=print):
     # どうしても足りない年代だけ、地域の上限なしで選び直す
     slots = [round(i * (len(found) - 1) / (N_ITEMS - 1)) for i in range(N_ITEMS)]
     missing = [j0 for j0 in slots if not pick_slot(j0, MAX_SAME)]
+    # 2026-12-08〜 上限なしで選び直す前に、上限を守ったまま、年代の近さを問わず全部の候補から探す
+    # (12/8 の確かめで、ティーポットの6点のうち American が3点になった。年代は少しずれても、地域の偏りを減らす)
+    missing = [j0 for j0 in missing if not pick_slot(j0, MAX_SAME, None)]
     for j0 in missing:
         if not pick_slot(j0, None):
             log(f"  {cat}: 年代 {year_mid(found[j0])} ごろのカラー写真が見つからない")
