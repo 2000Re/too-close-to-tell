@@ -185,7 +185,8 @@ def main():
         "ending": meta.get("ending"),
         "teaser": meta.get("teaser"),
         "format": meta.get("format"),        # 台所の道具の回(kitchen)か、ふつうの回(object)か
-        "variant": meta.get("variant"),      # 冒頭の帯の版(header)か、今まで通り(plain)か(2026-11-28〜)
+        "variant": meta.get("variant"),
+        "opening": meta.get("opening"),      # story(いつ・どこの物かから始める)か plain か(2026-12-08〜)      # 冒頭の帯の版(header)か、今まで通り(plain)か(2026-11-28〜)
         "video_id": video_id,
         "privacy": actual_privacy,
         "uploaded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),

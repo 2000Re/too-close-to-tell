@@ -143,6 +143,21 @@ def materials(o):
 MATERIAL_LINES = ["Made of {m}.", "It's made of {m}."]
 
 
+def story(o, age):
+    """冒頭で言う「いつ・どこの物か」。{"story_q": 読み上げ, "story_big": 大きな文字, "story_sub": その下}。
+    100年以上前の物だけ(年数は題名と同じく切り下げる)。国は culture がはっきりしているときだけ。"""
+    if not age or age < 100:
+        return {}
+    n = f"{round_age(age):,}"
+    country = COUNTRY.get(adjective(o) or "")
+    return {
+        "story_q": (f"Someone in {country} made this over {n} years ago." if country
+                    else f"Someone made this over {n} years ago."),
+        "story_big": f"OVER {n} YEARS OLD",
+        "story_sub": f"Made in {country}" if country else None,
+    }
+
+
 def texts(o, cat):
     _, _, _, answer, noun = K.CATEGORIES[cat]
     adj, who = adjective(o), maker(o)
@@ -175,5 +190,7 @@ def texts(o, cat):
         # 答えの画面に大きく出す一言(読み上げない)。100年以上前のものだけ
         "age_line": f"Over {age // 10 * 10:,} years old!" if age and age >= 100 else None,
         "title": clean(o.get("title")) or noun.capitalize(),
+        # 冒頭の案(2026-12-08 のサンプル): 最初の一声で、いつ・どこで作られたかを言う。答えは言わない
+        **story(o, age),
         "meta": meta,
     }

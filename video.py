@@ -13,6 +13,7 @@ import media as M
 from media import W, H
 
 CREDIT = "The Metropolitan Museum of Art · Open Access (CC0)"
+STORY_WIDER = 1.4        # 冒頭の案(2026-12-08 のサンプル)で、最初の寄りをこの倍だけ引く
 HINT_ZOOM = 2.3          # 答えまでに、最初の幅のこの倍まで引く
 THINK = 3.0              # 「Last chance」から答えまでの秒数(3・2・1)
 
@@ -81,8 +82,12 @@ def render(img, spot, text, tts, out):
     end_w = min(max((x1 - x0) * 1.3, (y1 - y0) * 1.85 * W / H), cw, ch * W / H)
 
     no_choices = bool(text.get("no_choices"))
+    story = bool(text.get("_story") and text.get("story_q"))
+    if story:                     # 冒頭の案: いつ・どこの物かを言ってから問う。最初の絵も STORY_WIDER 倍引く
+        start_w *= STORY_WIDER
     lines = {
-        "q": vary(text.get("number", 1), "q", text.get("kitchen")),
+        "q": (text["story_q"] + (" What was it for?" if text.get("kitchen") else " What is it?")) if story else
+             vary(text.get("number", 1), "q", text.get("kitchen")),
         "c": vary(text.get("number", 1), "c_none") if no_choices else text["say_choices"],
         "lock": vary(text.get("number", 1), "lock_none" if no_choices else "lock"),
         "ans": text["say_answer"],
@@ -151,6 +156,11 @@ def render(img, spot, text, tts, out):
     if text.get("age_line"):
         sub_text = f"{text['age_line'][:-1]}. {sub_text}"
     sub = M.text_layer([sub_text], M.font(M.SANS_BOLD, 40), M.GOLD + (255,), shadow=220)
+    if story:
+        kicker = M.text_layer([text["story_big"]], M.font(M.SANS_BOLD, 84), M.GOLD + (255,), shadow=230)
+        q2 = "What was it for?" if text.get("kitchen") else "What is it?"
+        sub = M.text_layer([f"{text['story_sub']}. {q2}" if text.get("story_sub") else q2],
+                           M.font(M.SANS_BOLD, 52), M.WHITE, shadow=230)
     pills = [M.pill(c, (220, 220, 230), w=320, size=34) for c in text["choices"]]
     right = M.pill(text["choices"][text["correct"]], (220, 220, 230), w=320, size=34, glow=True)
     prompt = M.text_layer(["Comment your guess below!"], M.font(M.SANS_BOLD, 46), (235, 235, 240, 255), shadow=230)
