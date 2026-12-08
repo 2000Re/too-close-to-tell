@@ -785,5 +785,24 @@
     "video_id": "yMIKp0xyk9I",
     "privacy": "public",
     "uploaded_at": "2026-12-08T00:46:51+00:00"
+  },
+  {
+    "number": 50,
+    "key": "met:505417",
+    "category": "mandolin",
+    "object_id": 505417,
+    "object_title": "Bowed Mandolin",
+    "date": "2026-12-09",
+    "title": "[50] This is over 100 years old. Can you tell what it is? 🔍",
+    "answer": "A mandolin",
+    "title_style": "over_age",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "choices",
+    "opening": "story",
+    "video_id": "Ateo-pXcGNQ",
+    "privacy": "public",
+    "uploaded_at": "2026-12-08T18:46:04+00:00"
   }
 ]

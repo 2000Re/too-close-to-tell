@@ -635,5 +635,18 @@
   "image": "https://images.metmuseum.org/CRDImages/mi/web-large/DP168858.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/505741",
   "category": "lute"
+ },
+ {
+  "number": 50,
+  "slug": "50-bowed-mandolin",
+  "video_id": "Ateo-pXcGNQ",
+  "uploaded_at": "2026-12-08T18:46:04+00:00",
+  "answer": "A mandolin",
+  "title": "Bowed Mandolin",
+  "info": "A mandolin by Joseph Collingwood, from the twentieth century. That's over 100 years old!",
+  "meta": "Joseph Collingwood, ca. 1900 · Wood",
+  "image": "https://images.metmuseum.org/CRDImages/mi/web-large/DP-21584-001.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/505417",
+  "category": "mandolin"
  }
 ]
