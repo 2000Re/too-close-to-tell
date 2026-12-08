@@ -196,3 +196,11 @@ def next_category(history, rng, number=None, tried=()):
     if every and (not other or rng.random() < EVERYDAY_SHARE):
         return rng.choice(every)
     return rng.choice(other)
+
+
+# 冒頭で「いつ・どこの物か」を言う版(video.py の story。2026-12-08〜)。番号を4で割った余りが2・3の回
+STORY_TEST = True
+
+
+def story_due(number):
+    return STORY_TEST and number % 4 in (2, 3)

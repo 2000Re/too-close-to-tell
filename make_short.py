@@ -187,9 +187,9 @@ def main():
     ap.add_argument("--history", default="upload_history.json")
     ap.add_argument("--out", default="out")
     ap.add_argument("--tts", default="google", choices=["google", "dummy"])
-    ap.add_argument("--opening", choices=["auto", "header", "plain"], default="auto",
-                    help="冒頭の見せ方。header: 上の暗い帯に問いと3択を最初から出す / plain・auto: 今まで通り"
-                         "(帯の比較は 2026-12-05 にやめた)")
+    ap.add_argument("--opening", choices=["auto", "header", "plain", "story"], default="auto",
+                    help="冒頭の見せ方。header: 上の暗い帯に問いと3択を最初から出す / story: いつ・どこの物かから言い始める / "
+                         "plain: 今まで通り。auto: catalog.story_due の回は story(帯の比較は 2026-12-05 にやめた)")
     ap.add_argument("--choices", choices=["auto", "on", "off"], default="auto",
                     help="3択を出すか。auto: 奇数の回は出さない(catalog.no_choices_due)")
     ap.add_argument("--category", choices=list(K.CATEGORIES))
@@ -275,6 +275,9 @@ def main():
     text["say_choices"] = f"{text['choices'][0]}, {b}, or {c3}?"
     # 冒頭の帯は 2026-12-05 に比べるのをやめた(帯ありの回が伸びなかった)。--opening header で作ることはできる
     text["header"] = args.opening == "header"
+    # 2026-12-08〜 冒頭で「いつ・どこの物か」を言う版を、今まで通りの版と交互に出して比べる(番号を4で割った余りが2・3の回。
+    # 選択肢なしの回と、ある回に半分ずつ)。100年より新しい物は言うことがないので今まで通り。投稿記録の opening が story / plain
+    text["_story"] = args.opening == "story" or (args.opening == "auto" and K.story_due(number))
     # 2026-12-05〜 選択肢なしの回(奇数の回)。3択が簡単すぎたので、選択肢を出さず「コメントで当てて」にして比べる。
     # 台所の回(番号が4の倍数=偶数)はいつも選択肢あり。投稿記録の variant が nochoice / choices
     text["no_choices"] = args.choices == "off" or (args.choices == "auto" and K.no_choices_due(number) and not text["kitchen"])
@@ -298,6 +301,7 @@ def main():
         "title_style": title_style,
         "ending": "short_quiet",
         "teaser": teaser[0] if teaser else None,     # 予告編の回なら通常動画の番号(teaser_plan が二度出さないため)
+        "opening": "story" if text["_story"] and text.get("story_q") else "plain",   # 冒頭の版(2026-12-08〜)
         "variant": "nochoice" if text["no_choices"] else "choices",   # 選択肢なしの回か(2026-12-05〜。それまでは header / plain)
         "format": "kitchen" if cat in K.KITCHEN else "object",   # 昔の台所・家事の道具の回と、ふつうの回を比べる       # 説明を読み上げない短い版(2026-11-21〜。stats.md で比べる)
         "description": description(o, text),
