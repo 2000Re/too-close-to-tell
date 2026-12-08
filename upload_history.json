@@ -767,5 +767,23 @@
     "video_id": "yjhukPpnKhM",
     "privacy": "public",
     "uploaded_at": "2026-12-07T18:51:50+00:00"
+  },
+  {
+    "number": 49,
+    "key": "met:505741",
+    "category": "lute",
+    "object_id": 505741,
+    "object_title": "Lute",
+    "date": "2026-12-08",
+    "title": "[49] Can you guess this 350-year-old object? 🔍",
+    "answer": "A lute",
+    "title_style": "age",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "nochoice",
+    "video_id": "yMIKp0xyk9I",
+    "privacy": "public",
+    "uploaded_at": "2026-12-08T00:46:51+00:00"
   }
 ]

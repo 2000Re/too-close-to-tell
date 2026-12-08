@@ -622,5 +622,18 @@
   "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP-21350-001.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/194999",
   "category": "mortar"
+ },
+ {
+  "number": 49,
+  "slug": "49-lute",
+  "video_id": "yMIKp0xyk9I",
+  "uploaded_at": "2026-12-08T00:46:51+00:00",
+  "answer": "A lute",
+  "title": "Lute",
+  "info": "An Italian lute by Pietro Railich, from 1669. That's over 350 years old!",
+  "meta": "Pietro Railich, 1669 · Spruce, snakewood, ebony",
+  "image": "https://images.metmuseum.org/CRDImages/mi/web-large/DP168858.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/505741",
+  "category": "lute"
  }
 ]
