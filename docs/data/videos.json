@@ -648,5 +648,18 @@
   "image": "https://images.metmuseum.org/CRDImages/mi/web-large/DP-21584-001.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/505417",
   "category": "mandolin"
+ },
+ {
+  "number": 51,
+  "slug": "51-scissors",
+  "video_id": "34UYw4ptOJA",
+  "uploaded_at": "2026-12-09T00:46:31+00:00",
+  "answer": "A pair of scissors",
+  "title": "Scissors",
+  "info": "A pair of scissors by Gabriel de la Vega, from 1733. That's over 290 years old!",
+  "meta": "Gabriel de la Vega, 1733 · Steel",
+  "image": "https://images.metmuseum.org/CRDImages/es/web-large/164200.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/202021",
+  "category": "scissors"
  }
 ]
