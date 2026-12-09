@@ -661,5 +661,18 @@
   "image": "https://images.metmuseum.org/CRDImages/es/web-large/164200.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/202021",
   "category": "scissors"
+ },
+ {
+  "number": 52,
+  "slug": "52-miniature-tall-clock",
+  "video_id": "O0DIMsKMt_c",
+  "uploaded_at": "2026-12-09T18:46:04+00:00",
+  "answer": "A clock",
+  "title": "Miniature Tall Clock",
+  "info": "An American clock by Caleb Leach, from around 1790. That's over 230 years old!",
+  "meta": "Caleb Leach, 1785–90 · Mahogany, oak, maple, white pine",
+  "image": "https://images.metmuseum.org/CRDImages/ad/web-large/DP143661.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/5203",
+  "category": "clock"
  }
 ]

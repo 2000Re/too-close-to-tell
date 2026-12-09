@@ -823,5 +823,24 @@
     "video_id": "34UYw4ptOJA",
     "privacy": "public",
     "uploaded_at": "2026-12-09T00:46:31+00:00"
+  },
+  {
+    "number": 52,
+    "key": "met:5203",
+    "category": "clock",
+    "object_id": 5203,
+    "object_title": "Miniature Tall Clock",
+    "date": "2026-12-10",
+    "title": "[52] Zoom out to reveal: what is this 200-year-old treasure? 🔍",
+    "answer": "A clock",
+    "title_style": "treasure",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "choices",
+    "opening": "plain",
+    "video_id": "O0DIMsKMt_c",
+    "privacy": "public",
+    "uploaded_at": "2026-12-09T18:46:04+00:00"
   }
 ]
