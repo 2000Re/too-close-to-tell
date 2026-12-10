@@ -191,7 +191,7 @@ def main():
                     help="冒頭の見せ方。header: 上の暗い帯に問いと3択を最初から出す / story: いつ・どこの物かから言い始める / "
                          "plain: 今まで通り。auto: catalog.story_due の回は story(帯の比較は 2026-12-05 にやめた)")
     ap.add_argument("--choices", choices=["auto", "on", "off"], default="auto",
-                    help="3択を出すか。auto: 奇数の回は出さない(catalog.no_choices_due)")
+                    help="3択を出すか。auto: 見ればわかる物(catalog.OBVIOUS)は出さない(catalog.no_choices_for)")
     ap.add_argument("--category", choices=list(K.CATEGORIES))
     ap.add_argument("--object", type=int, help="作品の ID を指定する(--category も必要)")
     args = ap.parse_args()
@@ -280,7 +280,7 @@ def main():
     text["_story"] = args.opening == "story" or (args.opening == "auto" and K.story_due(number))
     # 2026-12-05〜 選択肢なしの回(奇数の回)。3択が簡単すぎたので、選択肢を出さず「コメントで当てて」にして比べる。
     # 台所の回(番号が4の倍数=偶数)はいつも選択肢あり。投稿記録の variant が nochoice / choices
-    text["no_choices"] = args.choices == "off" or (args.choices == "auto" and K.no_choices_due(number) and not text["kitchen"])
+    text["no_choices"] = args.choices == "off" or (args.choices == "auto" and K.no_choices_for(cat))
     seconds = video.render(img, s, text, M.make_tts(args.tts), out)
     if cat in K.KITCHEN:
         style_i = number // K.KITCHEN_EVERY % len(KITCHEN_TITLES)

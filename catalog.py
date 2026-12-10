@@ -164,9 +164,25 @@ def is_kitchen_turn(number):
 WEAK = {"teapot", "trumpet", "nutmeg"}
 
 
+# 見ればわかる物(2026-12-10〜、ユーザーの判断)。3択にすると答えがすぐわかってしまうので、いつも選択肢なし
+# (「コメントで当てて」)にする。それ以外(天文の道具・馬具・鎖かたびらなど、寄りでは見当がつきにくい物)は3択のまま。
+# 台所の道具の回は「何に使った？」を当てるので、いつも3択。
+# それまで(12/5〜12/10)は、番号が奇数の回を選択肢なしにして比べていた
+OBVIOUS = {
+    "guitar", "violin", "mandolin", "lute", "drum", "trumpet", "horn",       # 楽器
+    "clock", "watch", "globe", "candlestick", "lock", "fan", "bottle", "basket",
+    "teacup", "teapot", "spoon", "scissors",                                  # 食器・道具
+    "shoes", "hat", "chess", "helmet", "shield", "armor", "saddle",
+}
+
+
+def no_choices_for(cat):
+    """選択肢なしの回か(2026-12-10〜)。見ればわかる物(OBVIOUS)だけ。"""
+    return cat in OBVIOUS and cat not in KITCHEN
+
+
 def no_choices_due(number):
-    """選択肢なしの回か(2026-12-05〜、奇数の回)。3択は外れが別の種類の物なので簡単すぎた。
-    選択肢なしで「コメントで当てて」にすると、コメントが増えるか・見られ方が変わるかを、選択肢ありの回と比べる。"""
+    """(2026-12-05〜12-10 に使っていた)奇数の回は選択肢なし。今は no_choices_for を使う。"""
     return number % 2 == 1
 
 
