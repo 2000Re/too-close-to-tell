@@ -842,5 +842,24 @@
     "video_id": "O0DIMsKMt_c",
     "privacy": "public",
     "uploaded_at": "2026-12-09T18:46:04+00:00"
+  },
+  {
+    "number": 53,
+    "key": "met:198513",
+    "category": "basket",
+    "object_id": 198513,
+    "object_title": "Basket",
+    "date": "2026-12-10",
+    "title": "[53] Look closer... this object is over 200 years old 🔍",
+    "answer": "A basket",
+    "title_style": "look_closer",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "nochoice",
+    "opening": "plain",
+    "video_id": "Eb2Pch9Z33g",
+    "privacy": "public",
+    "uploaded_at": "2026-12-10T00:46:18+00:00"
   }
 ]

@@ -674,5 +674,18 @@
   "image": "https://images.metmuseum.org/CRDImages/ad/web-large/DP143661.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/5203",
   "category": "clock"
+ },
+ {
+  "number": 53,
+  "slug": "53-basket",
+  "video_id": "Eb2Pch9Z33g",
+  "uploaded_at": "2026-12-10T00:46:18+00:00",
+  "answer": "A basket",
+  "title": "Basket",
+  "info": "A basket by Worcester factory, from around 1770. That's over 240 years old!",
+  "meta": "Worcester factory, ca. 1770–75 · Soft-paste porcelain",
+  "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP-12374-098.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/198513",
+  "category": "basket"
  }
 ]
