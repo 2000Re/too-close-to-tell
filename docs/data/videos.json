@@ -687,5 +687,18 @@
   "image": "https://images.metmuseum.org/CRDImages/es/web-large/DP-12374-098.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/198513",
   "category": "basket"
+ },
+ {
+  "number": 54,
+  "slug": "54-helmet",
+  "video_id": "yfbdmt5HPMs",
+  "uploaded_at": "2026-12-10T18:46:18+00:00",
+  "answer": "A helmet",
+  "title": "Helmet",
+  "info": "A helmet from North India. That's over 100 years old!",
+  "meta": "Indian, possibly North Indian, probably 19th century · Steel, brass, copper",
+  "image": "https://images.metmuseum.org/CRDImages/aa/web-large/36.25.123_005mar2015.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/32063",
+  "category": "helmet"
  }
 ]

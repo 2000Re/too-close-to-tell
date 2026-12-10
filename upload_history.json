@@ -861,5 +861,24 @@
     "video_id": "Eb2Pch9Z33g",
     "privacy": "public",
     "uploaded_at": "2026-12-10T00:46:18+00:00"
+  },
+  {
+    "number": 54,
+    "key": "met:32063",
+    "category": "helmet",
+    "object_id": 32063,
+    "object_title": "Helmet",
+    "date": "2026-12-11",
+    "title": "[54] Zoom out to reveal: what is this 100-year-old treasure? 🔍",
+    "answer": "A helmet",
+    "title_style": "treasure",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "choices",
+    "opening": "story",
+    "video_id": "yfbdmt5HPMs",
+    "privacy": "public",
+    "uploaded_at": "2026-12-10T18:46:18+00:00"
   }
 ]
