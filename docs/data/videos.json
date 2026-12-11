@@ -713,5 +713,18 @@
   "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP-31471-010.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/444585",
   "category": "candlestick"
+ },
+ {
+  "number": 56,
+  "slug": "56-violin",
+  "video_id": "E9aXKxqucWc",
+  "uploaded_at": "2026-12-11T18:47:23+00:00",
+  "answer": "A violin",
+  "title": "Violin",
+  "info": "A violin by Lorenzo Carcassi, from 1752. That's over 270 years old!",
+  "meta": "Lorenzo Carcassi, 1752 · Spruce, maple, ebony",
+  "image": "https://images.metmuseum.org/CRDImages/mi/web-large/DP-21000-001.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/504665",
+  "category": "violin"
  }
 ]
