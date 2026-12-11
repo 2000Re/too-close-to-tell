@@ -700,5 +700,18 @@
   "image": "https://images.metmuseum.org/CRDImages/aa/web-large/36.25.123_005mar2015.jpg",
   "museum_url": "https://www.metmuseum.org/art/collection/search/32063",
   "category": "helmet"
+ },
+ {
+  "number": 55,
+  "slug": "55-candlestick",
+  "video_id": "GPEjaRGXArg",
+  "uploaded_at": "2026-12-11T00:46:34+00:00",
+  "answer": "A candlestick",
+  "title": "Candlestick",
+  "info": "A candlestick, from the fourteenth century. That's over 670 years old!",
+  "meta": "first half 14th century · Brass; inlaid with silver",
+  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP-31471-010.jpg",
+  "museum_url": "https://www.metmuseum.org/art/collection/search/444585",
+  "category": "candlestick"
  }
 ]

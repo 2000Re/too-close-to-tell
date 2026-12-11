@@ -880,5 +880,24 @@
     "video_id": "yfbdmt5HPMs",
     "privacy": "public",
     "uploaded_at": "2026-12-10T18:46:18+00:00"
+  },
+  {
+    "number": 55,
+    "key": "met:444585",
+    "category": "candlestick",
+    "object_id": 444585,
+    "object_title": "Candlestick",
+    "date": "2026-12-11",
+    "title": "[55] Look closer... this object is over 650 years old 🔍",
+    "answer": "A candlestick",
+    "title_style": "look_closer",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "nochoice",
+    "opening": "story",
+    "video_id": "GPEjaRGXArg",
+    "privacy": "public",
+    "uploaded_at": "2026-12-11T00:46:34+00:00"
   }
 ]
