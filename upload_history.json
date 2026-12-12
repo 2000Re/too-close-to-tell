@@ -918,5 +918,24 @@
     "video_id": "E9aXKxqucWc",
     "privacy": "public",
     "uploaded_at": "2026-12-11T18:47:23+00:00"
+  },
+  {
+    "number": 57,
+    "key": "met:209910",
+    "category": "fan",
+    "object_id": 209910,
+    "object_title": "Folding Fan with Scene of Cranes, Bamboo, and Flowers",
+    "date": "2026-12-12",
+    "title": "[57] Can you tell what this is? 🔍",
+    "answer": "A folding fan",
+    "title_style": "plain",
+    "ending": "short_quiet",
+    "teaser": null,
+    "format": "object",
+    "variant": "nochoice",
+    "opening": "plain",
+    "video_id": "IFXTTn-7Zh4",
+    "privacy": "public",
+    "uploaded_at": "2026-12-12T00:46:27+00:00"
   }
 ]
